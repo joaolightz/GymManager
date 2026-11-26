@@ -15,7 +15,7 @@ public class Academia {
         a.setPlano(p);
         matriculados++;
     }
-    public Aluno buscarAluno(String cpf) {
+    public Aluno buscarAluno(String cpf) throws AlunoNaoEncontradoException {
         if(mapaAlunos.get(cpf) != null) {
             return mapaAlunos.get(cpf);
         } else {

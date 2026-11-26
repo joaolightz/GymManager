@@ -1,5 +1,6 @@
 package br.com.gymmanager;
 
+import br.com.gymmanager.exceptions.AlunoNaoEncontradoException;
 import br.com.gymmanager.exceptions.CpfExistenteException;
 import br.com.gymmanager.model.*;
 
@@ -37,5 +38,11 @@ public class Main {
         System.out.println(a1.toString());
 
         System.out.println(academiaDeBairro.toString(academiaDeBairro.alunosPorNome()));
+
+        try {
+            System.out.println(academiaDeBairro.buscarAluno("1000").getNome());
+        } catch (AlunoNaoEncontradoException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }
