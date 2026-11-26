@@ -1,15 +1,23 @@
 package br.com.gymmanager.model;
 
-import br.com.gymmanager.exceptions.AlunoJaExistenteException;
-import br.com.gymmanager.exceptions.AlunoNaoEncontradoException;
-import br.com.gymmanager.exceptions.PlanoInvalidoException;
+import br.com.gymmanager.exceptions.*;
 
 import java.util.*;
 
 public class Academia {
     private final Map<String, Aluno> mapaAlunos = new HashMap<>();
     private final Set<Aluno> listaAlunos = new LinkedHashSet<>();
+    private final Map<String, Instrutor> mapaInstrutores = new HashMap<>();
+    private final Set<Instrutor> listaInstrutores = new LinkedHashSet<>();
     public final Set<Aluno> checkIns = new LinkedHashSet<>();
+
+    public void cadastrarInstrutor(Instrutor i) throws InstrutorJaExistente {
+        if(listaInstrutores.contains(i)) {
+            throw new InstrutorJaExistente();
+        }
+        listaInstrutores.add(i);
+        mapaInstrutores.put(i.getCpf(), i);
+    }
 
     public void matricular(Aluno a, Plano p) throws AlunoJaExistenteException {
         if(listaAlunos.contains(a)) {
@@ -20,12 +28,22 @@ public class Academia {
         mapaAlunos.put(a.getCpf(), a);
         a.setPlano(p);
     }
+
     public Aluno buscarAluno(String cpf) throws AlunoNaoEncontradoException {
         Aluno alunoBusca = mapaAlunos.get(cpf);
         if(alunoBusca != null) {
             return alunoBusca;
         } else {
             throw new AlunoNaoEncontradoException();
+        }
+    }
+
+    public Instrutor buscarInstrutor(String cpf) throws InstrutorNaoEncontradoException {
+        Instrutor instrutorBusca = mapaInstrutores.get(cpf);
+        if(instrutorBusca != null) {
+            return instrutorBusca;
+        } else {
+            throw new InstrutorNaoEncontradoException();
         }
     }
 
@@ -63,6 +81,13 @@ public class Academia {
         for(Aluno a : ordenacao) {
             sb.append("| Aluno: ").append(a.getNome()).append(" (").append(a.getMatricula()).append(") ");
             sb.append("| Mensalidade: ").append(a.calcularMensalidade()).append(" | Plano: ").append(a.getPlano().getNome());
+            sb.append(" |\n");
+        }
+        sb.append("\nLista de Instrutores: \n");
+        List<Instrutor> copia = new ArrayList<>(listaInstrutores);
+        for(Instrutor i : copia) {
+            sb.append("| Instrutor: ").append(i.getNome());
+            sb.append(" | Especialidade: ").append(i.getEspecialidade());
             sb.append(" |\n");
         }
         return sb.toString();

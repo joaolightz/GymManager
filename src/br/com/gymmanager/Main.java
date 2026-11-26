@@ -1,8 +1,6 @@
 package br.com.gymmanager;
 
-import br.com.gymmanager.exceptions.AlunoJaExistenteException;
-import br.com.gymmanager.exceptions.AlunoNaoEncontradoException;
-import br.com.gymmanager.exceptions.CpfExistenteException;
+import br.com.gymmanager.exceptions.*;
 import br.com.gymmanager.model.*;
 
 import java.util.ArrayList;
@@ -10,6 +8,7 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
+        Academia academiaDeBairro = new Academia();
         Aluno a1 = null; Aluno a2 = null; Aluno a3 = null; Aluno a4 = null; Aluno a5 = null;
         try {
             a1 = new Aluno("João", "1000");
@@ -20,9 +19,16 @@ public class Main {
         } catch (CpfExistenteException e) {
             System.out.println("\nErro: " + e.getMessage() + "\n");
         }
-        Instrutor i1 = new Instrutor("João Victor", "1004");
 
-        Academia academiaDeBairro = new Academia();
+        Instrutor i1 = new Instrutor("João Victor", "1004", "Hipertrofia");
+
+        try {
+            academiaDeBairro.cadastrarInstrutor(i1);
+            academiaDeBairro.cadastrarInstrutor(i1);
+        } catch (InstrutorJaExistente e) {
+            System.out.println(e.getMessage());
+        }
+
         try {
             academiaDeBairro.matricular(a1, new PlanoAnual());
             academiaDeBairro.matricular(a2, new PlanoMensal());
@@ -49,6 +55,12 @@ public class Main {
         try {
             System.out.println("Resultado da Busca: " + academiaDeBairro.buscarAluno("5000").getNome());
         } catch (AlunoNaoEncontradoException e) {
+            System.out.println("Erro: " + e.getMessage() + "\n");
+        }
+
+        try {
+            System.out.println("Resultado da Busca: " + academiaDeBairro.buscarInstrutor("5000").getNome());
+        } catch (InstrutorNaoEncontradoException e) {
             System.out.println("Erro: " + e.getMessage() + "\n");
         }
     }
