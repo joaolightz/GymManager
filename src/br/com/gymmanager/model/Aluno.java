@@ -1,6 +1,6 @@
 package br.com.gymmanager.model;
 
-public class Aluno extends Pessoa implements Comparable<Aluno> {
+public class Aluno extends Pessoa {
     private static int proximaMatricula = 1;
     private final int matricula;
     private Plano plano;
@@ -43,22 +43,5 @@ public class Aluno extends Pessoa implements Comparable<Aluno> {
         message += "Treino: " + treino.getObjetivo() + "\n";
         message += treino.getExercicios();
         return message;
-    }
-
-    @Override
-    public int compareTo(Aluno outro) {
-        if(ordenacao == 1) {
-            if (!this.getNome().equals(outro.getNome())) {
-                return -1;
-            } else {
-                return 1;
-            }
-        } else {
-            if(this.calcularMensalidade() > outro.calcularMensalidade()) {
-                return -1;
-            } else {
-                return 1;
-            }
-        }
     }
 }

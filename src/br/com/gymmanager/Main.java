@@ -6,7 +6,7 @@ import br.com.gymmanager.model.*;
 import java.util.ArrayList;
 import java.util.List;
 
-public class main {
+public class Main {
     public static void main(String[] args) {
         Aluno a1 = new Aluno("João", "1000");
         Aluno a2 = new Aluno("Kemilly", "1001");
@@ -25,9 +25,6 @@ public class main {
         academiaDeBairro.matricular(a3, new PlanoTrimestral());
         academiaDeBairro.matricular(a4, new PlanoAnual());
 
-        // academiaDeBairro.ordenarAlunosPorNome();
-        // academiaDeBairro.ordenarAlunosPorMensalidade();
-
         List<Exercicio> listaExercicios = new ArrayList<>();
         Exercicio ex1 = new Exercicio("Supino reto com barra", "4", "8-10");
         Exercicio ex2 = new Exercicio("Supino inclinado com halteres", "3", "10-12");
@@ -39,6 +36,6 @@ public class main {
 
         System.out.println(a1.toString());
 
-        System.out.println(academiaDeBairro.toString());
+        System.out.println(academiaDeBairro.toString(academiaDeBairro.alunosPorNome()));
     }
 }

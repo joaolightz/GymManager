@@ -27,23 +27,31 @@ public class Academia {
         return devedores;
     }
 
-    public short getMatriculados() {
+    public int getMatriculados() {
         return matriculados;
     }
 
-    public void ordenarAlunosPorNome() {
-        Collections.sort(listaAlunos);
+    public List<Aluno> alunosPorNome() {
+        List<Aluno> copia = new ArrayList<>(listaAlunos);
+        copia.sort(Comparator.comparing(Aluno::getNome));
+        return copia;
     }
 
-    public void ordenarAlunosPorMensalidade() {
-        Aluno.ordenacao = 2;
-        Collections.sort(listaAlunos);
+    public List<Aluno> alunosPorMensalidade() {
+        List<Aluno> copia = new ArrayList<>(listaAlunos);
+        copia.sort(Comparator.comparingDouble(Aluno::calcularMensalidade));
+        return copia;
     }
 
-    @Override
-    public String toString() {
+    public List<Aluno> alunosPorPlano() {
+        List<Aluno> copia = new ArrayList<>(listaAlunos);
+        copia.sort(Comparator.comparing(Aluno::nomePlano));
+        return copia;
+    }
+
+    public String toString(List<Aluno> ordenacao) {
         String message = "";
-        for(Aluno nome : listaAlunos) {
+        for(Aluno nome : ordenacao) {
             message += "| Aluno: " + nome.getNome() + " | Mensalidade: " + nome.calcularMensalidade() + " |\n";
         }
         return message;
