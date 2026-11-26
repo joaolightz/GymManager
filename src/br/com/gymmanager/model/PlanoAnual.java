@@ -2,11 +2,16 @@ package br.com.gymmanager.model;
 
 public class PlanoAnual extends Plano {
     public PlanoAnual() {
-        super("Plano Anual");
+        super("Plano Anual", 365);
     }
 
     @Override
     public double calculaValor() {
         return this.valorBase * 9.5;
+    }
+
+    @Override
+    public void renovarAssinatura() {
+        this.setDuracao(365);
     }
 }

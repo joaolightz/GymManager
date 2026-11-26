@@ -2,11 +2,16 @@ package br.com.gymmanager.model;
 
 public class PlanoTrimestral extends Plano {
     public PlanoTrimestral() {
-        super("Plano Trimestral");
+        super("Plano Trimestral", 90);
     }
 
     @Override
     public double calculaValor() {
         return this.valorBase * 2.5;
+    }
+
+    @Override
+    public void renovarAssinatura() {
+        this.setDuracao(90);
     }
 }
