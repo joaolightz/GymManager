@@ -1,5 +1,6 @@
 package br.com.gymmanager;
 
+import br.com.gymmanager.exceptions.AlunoJaExistenteException;
 import br.com.gymmanager.exceptions.AlunoNaoEncontradoException;
 import br.com.gymmanager.exceptions.CpfExistenteException;
 import br.com.gymmanager.model.*;
@@ -24,10 +25,14 @@ public class Main {
 */
 
         Academia academiaDeBairro = new Academia();
-        academiaDeBairro.matricular(a1, new PlanoAnual());
-        academiaDeBairro.matricular(a2, new PlanoMensal());
-        academiaDeBairro.matricular(a3, new PlanoTrimestral());
-        academiaDeBairro.matricular(a4, new PlanoAnual());
+        try {
+            academiaDeBairro.matricular(a1, new PlanoAnual());
+            academiaDeBairro.matricular(a2, new PlanoMensal());
+            academiaDeBairro.matricular(a3, new PlanoTrimestral());
+            academiaDeBairro.matricular(a4, new PlanoAnual());
+        } catch (AlunoJaExistenteException e) {
+            System.out.println(e.getMessage());
+        }
 
         List<Exercicio> listaExercicios = new ArrayList<>();
         Exercicio ex1 = new Exercicio("Supino reto com barra", "4", "8-10");

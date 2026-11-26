@@ -1,5 +1,6 @@
 package br.com.gymmanager.model;
 
+import br.com.gymmanager.exceptions.AlunoJaExistenteException;
 import br.com.gymmanager.exceptions.AlunoNaoEncontradoException;
 
 import java.util.*;
@@ -10,7 +11,10 @@ public class Academia {
     final Set<Aluno> checkIns = new LinkedHashSet<>();
     private int matriculados;
 
-    public void matricular(Aluno a, Plano p) {
+    public void matricular(Aluno a, Plano p) throws AlunoJaExistenteException {
+        if(listaAlunos.contains(a)) {
+            throw new AlunoJaExistenteException();
+        }
         listaAlunos.add(a);
         mapaAlunos.put(a.getCpf(), a);
         a.setPlano(p);
