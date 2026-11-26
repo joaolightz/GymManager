@@ -1,5 +1,7 @@
 package br.com.gymmanager.model;
 
+import br.com.gymmanager.exceptions.PagamentoAtrasadoException;
+
 public class Aluno extends Pessoa {
     private static int proximaMatricula = 1;
     private final int matricula;
@@ -15,9 +17,11 @@ public class Aluno extends Pessoa {
         return this.plano.calculaValor();
     }
 
-    public void fazerCheckin(Academia p) {
+    public void fazerCheckin(Academia p) throws PagamentoAtrasadoException {
         if(plano.estaEmDia()) {
             p.checkIns.add(this);
+        } else {
+            throw new PagamentoAtrasadoException();
         }
     }
 

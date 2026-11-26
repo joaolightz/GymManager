@@ -9,6 +9,7 @@ public class Academia {
     private final Set<Aluno> listaAlunos = new LinkedHashSet<>();
     private final Map<String, Instrutor> mapaInstrutores = new HashMap<>();
     private final Set<Instrutor> listaInstrutores = new LinkedHashSet<>();
+    private final List<Aluno> inadimplentes = new ArrayList<>();
     public final Set<Aluno> checkIns = new LinkedHashSet<>();
 
     public void cadastrarInstrutor(Instrutor i) throws InstrutorJaExistente {
@@ -73,6 +74,31 @@ public class Academia {
         List<Aluno> copia = new ArrayList<>(listaAlunos);
         copia.sort(Comparator.comparing(Aluno::getMatricula));
         return copia;
+    }
+
+    public String listarInadimplentes() throws SemInadimplentesException {
+        StringBuilder sb = new StringBuilder();
+        int count = 0;
+        System.out.println("Lista de Inadimplentes:");
+        for(Aluno a : listaAlunos) {
+            if(a.getPlano().getDuracao() <= 0) {
+                inadimplentes.add(a);
+                count++;
+                sb.append("| Inadimplente: ").append(a.getNome()).append("\n");
+            }
+        }
+        if(count == 0) throw new SemInadimplentesException();
+        return sb.toString();
+    }
+
+    public void removerInadimplentes() {
+        for(Aluno a : inadimplentes) {
+            System.out.println("Inadimplente: " + a.getNome() + " (" + a.getPlano().getNome() + ") removido.");
+            listaAlunos.remove(a);
+            mapaAlunos.remove(a.getCpf());
+            checkIns.remove(a);
+        }
+        inadimplentes.clear();
     }
 
     public String toString(List<Aluno> ordenacao) {

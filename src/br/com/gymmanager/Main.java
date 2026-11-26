@@ -15,7 +15,7 @@ public class Main {
             a2 = new Aluno("Kemilly", "1001");
             a3 = new Aluno("Beatriz", "1002");
             a4 = new Aluno("Alice", "1003");
-            a5 = new Aluno("Nobru", "1000");
+            a5 = new Aluno("Nobru", "1000"); // Já existe esse CPF
         } catch (CpfExistenteException e) {
             System.out.println("\nErro: " + e.getMessage() + "\n");
         }
@@ -24,9 +24,9 @@ public class Main {
 
         try {
             academiaDeBairro.cadastrarInstrutor(i1);
-            academiaDeBairro.cadastrarInstrutor(i1);
+            academiaDeBairro.cadastrarInstrutor(i1); // Instrutor já cadastrado
         } catch (InstrutorJaExistente e) {
-            System.out.println(e.getMessage());
+            System.out.println("Erro: " + e.getMessage() + "\n");
         }
 
         try {
@@ -34,8 +34,19 @@ public class Main {
             academiaDeBairro.matricular(a2, new PlanoMensal());
             academiaDeBairro.matricular(a3, new PlanoTrimestral());
             academiaDeBairro.matricular(a4, new PlanoAnual());
-            academiaDeBairro.matricular(a1, new PlanoAnual());
+            academiaDeBairro.matricular(a1, new PlanoAnual()); // Aluno já matriculado
         } catch (AlunoJaExistenteException e) {
+            System.out.println("Erro: " + e.getMessage() + "\n");
+        }
+
+        a4.getPlano().cancelarAssinatura();
+
+        try {
+            a1.fazerCheckin(academiaDeBairro);
+            a2.fazerCheckin(academiaDeBairro);
+            a3.fazerCheckin(academiaDeBairro);
+            a4.fazerCheckin(academiaDeBairro);
+        } catch (PagamentoAtrasadoException e) {
             System.out.println("Erro: " + e.getMessage() + "\n");
         }
 
@@ -63,5 +74,15 @@ public class Main {
         } catch (InstrutorNaoEncontradoException e) {
             System.out.println("Erro: " + e.getMessage() + "\n");
         }
+
+        a1.getPlano().cancelarAssinatura();
+
+        try {
+            System.out.println(academiaDeBairro.listarInadimplentes());
+        } catch (SemInadimplentesException e) {
+            System.out.println(e.getMessage());
+        }
+
+        academiaDeBairro.removerInadimplentes();
     }
 }
