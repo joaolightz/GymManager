@@ -38,7 +38,7 @@ public class Aluno extends Pessoa implements Comparable<Aluno> {
     @Override
     public String toString() {
         String message = "| Aluno: " + getNome() + " | Plano: " + nomePlano() + " | Mensalidade: " + calcularMensalidade() + " |\n";
-        message += "Treino com objetivo de: " + treino.getObjetivo() + "\n";
+        message += "Treino: " + treino.getObjetivo() + "\n";
         message += treino.getExercicios();
         return message;
     }

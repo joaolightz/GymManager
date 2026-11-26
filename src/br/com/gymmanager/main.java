@@ -1,5 +1,6 @@
 package br.com.gymmanager;
 
+import br.com.gymmanager.exceptions.CpfExistenteException;
 import br.com.gymmanager.model.*;
 
 import java.util.ArrayList;
@@ -11,6 +12,11 @@ public class main {
         Aluno a2 = new Aluno("Kemilly", "1001");
         Aluno a3 = new Aluno("Beatriz", "1002");
         Aluno a4 = new Aluno("Alice", "1003");
+        try {
+            Aluno a5 = new Aluno("Roberval", "1000"); // CPF Duplicado
+        } catch (CpfExistenteException e) {
+            System.out.println("\nErro: " + e.getMessage() + "\n");
+        }
         Instrutor i1 = new Instrutor("João Victor", "1004");
 
         Academia academiaDeBairro = new Academia();
@@ -31,5 +37,8 @@ public class main {
         listaExercicios.add(ex1); listaExercicios.add(ex2); listaExercicios.add(ex3); listaExercicios.add(ex4); listaExercicios.add(ex5);
         i1.montarTreino(a1, "Peito (Hipertrofia)", listaExercicios);
 
+        System.out.println(a1.toString());
+
+        System.out.println(academiaDeBairro.toString());
     }
 }
