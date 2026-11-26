@@ -24,6 +24,10 @@ public class Aluno extends Pessoa {
         treino = t;
     }
 
+    public void setPlano(Plano plano) {
+        this.plano = plano;
+    }
+
     public Plano getPlano() {
         return plano;
     }
