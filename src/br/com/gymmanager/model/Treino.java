@@ -3,7 +3,7 @@ package br.com.gymmanager.model;
 import java.util.List;
 
 public class Treino {
-    private String objetivo;
+    private final String objetivo;
     private List<Exercicio> exercicios;
     public Treino(String obj) {
         this.objetivo = obj;
@@ -18,10 +18,10 @@ public class Treino {
     }
 
     public String getExercicios() {
-        String msg = "";
+        StringBuilder sb = new StringBuilder();
         for(Exercicio ex : exercicios) {
-           msg += ex.toString();
+           sb.append(ex.toString());
         }
-        return msg;
+        return sb.toString();
     }
 }

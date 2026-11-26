@@ -6,9 +6,9 @@ import java.util.*;
 
 public class Pessoa {
     private String nome;
-    private String cpf;
-    private static Map<String, Pessoa> mapaPessoasPorNome = new HashMap<>();
-    private static Map<String, Pessoa> mapaPessoasPorCpf = new HashMap<>();
+    private final String cpf;
+    private final static Map<String, Pessoa> mapaPessoasPorNome = new HashMap<>();
+    private final static Map<String, Pessoa> mapaPessoasPorCpf = new HashMap<>();
 
     public Pessoa(String nome, String cpf) {
         if(mapaPessoasPorCpf.containsKey(cpf)) {

@@ -5,8 +5,8 @@ import br.com.gymmanager.exceptions.AlunoNaoEncontradoException;
 import java.util.*;
 
 public class Academia {
-    private Map<String, Aluno> mapaAlunos = new HashMap<>();
-    private Set<Aluno> listaAlunos = new LinkedHashSet<>();
+    private final Map<String, Aluno> mapaAlunos = new HashMap<>();
+    private final Set<Aluno> listaAlunos = new LinkedHashSet<>();
     private int matriculados;
 
     public void matricular(Aluno a, Plano p) {
@@ -21,10 +21,6 @@ public class Academia {
         } else {
             throw new AlunoNaoEncontradoException();
         }
-    }
-    public List listarInadimplementes() {
-        List<Aluno> devedores = new ArrayList<>();
-        return devedores;
     }
 
     public int getMatriculados() {
@@ -49,11 +45,19 @@ public class Academia {
         return copia;
     }
 
+    public List<Aluno> alunosPorMatricula() {
+        List<Aluno> copia = new ArrayList<>(listaAlunos);
+        copia.sort(Comparator.comparing(Aluno::getMatricula));
+        return copia;
+    }
+
     public String toString(List<Aluno> ordenacao) {
-        String message = "";
-        for(Aluno nome : ordenacao) {
-            message += "| Aluno: " + nome.getNome() + " | Mensalidade: " + nome.calcularMensalidade() + " |\n";
+        StringBuilder sb = new StringBuilder();
+        for(Aluno a : ordenacao) {
+            sb.append("| Aluno: ").append(a.getNome()).append(" (").append(a.getMatricula()).append(") ");
+            sb.append("| Mensalidade: ").append(a.calcularMensalidade()).append(" | Plano: ").append(a.getPlano().getNome());
+            sb.append(" |\n");
         }
-        return message;
+        return sb.toString();
     }
 }

@@ -37,7 +37,6 @@ public class Exercicio {
 
     @Override
     public String toString() {
-        String message = "| Exercício: " + nome + " | Séries: " + series + " | Repetições: " + repeticoes + " |\n";
-        return message;
+        return "| Exercício: " + nome + " | Séries: " + series + " | Repetições: " + repeticoes + " |\n";
     }
 }

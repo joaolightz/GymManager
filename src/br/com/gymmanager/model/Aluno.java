@@ -20,6 +20,10 @@ public class Aluno extends Pessoa {
 
     }
 
+    public int getMatricula() {
+        return matricula;
+    }
+
     public void setTreino(Treino t) {
         treino = t;
     }
@@ -34,7 +38,7 @@ public class Aluno extends Pessoa {
 
     @Override
     public String toString() {
-        String message = "| Aluno: " + getNome() + " | Plano: " + plano.getNome() + " | Mensalidade: " + calcularMensalidade() + " |\n";
+        String message = "| Aluno: " + getNome() + " (" + getMatricula() + ") | Plano: " + plano.getNome() + " | Mensalidade: " + calcularMensalidade() + " |\n";
         message += "Treino: " + treino.getObjetivo() + "\n";
         message += treino.getExercicios();
         return message;

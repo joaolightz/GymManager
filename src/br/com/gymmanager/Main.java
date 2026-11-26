@@ -13,12 +13,15 @@ public class Main {
         Aluno a2 = new Aluno("Kemilly", "1001");
         Aluno a3 = new Aluno("Beatriz", "1002");
         Aluno a4 = new Aluno("Alice", "1003");
+        Instrutor i1 = new Instrutor("João Victor", "1004");
+
+/*
         try {
             Aluno a5 = new Aluno("Roberval", "1000"); // CPF Duplicado
         } catch (CpfExistenteException e) {
             System.out.println("\nErro: " + e.getMessage() + "\n");
         }
-        Instrutor i1 = new Instrutor("João Victor", "1004");
+*/
 
         Academia academiaDeBairro = new Academia();
         academiaDeBairro.matricular(a1, new PlanoAnual());
@@ -35,14 +38,15 @@ public class Main {
         listaExercicios.add(ex1); listaExercicios.add(ex2); listaExercicios.add(ex3); listaExercicios.add(ex4); listaExercicios.add(ex5);
         i1.montarTreino(a1, "Peito (Hipertrofia)", listaExercicios);
 
-        System.out.println(a1.toString());
+        // System.out.println(a1.toString()); Imprime as informações e treino do aluno 1
 
-        System.out.println(academiaDeBairro.toString(academiaDeBairro.alunosPorNome()));
-
+        System.out.println(academiaDeBairro.toString(academiaDeBairro.alunosPorMatricula())); // Imprime a lista de alunos da academia
+/*
         try {
-            System.out.println(academiaDeBairro.buscarAluno("1000").getNome());
+            System.out.println("Resultado da Busca: " + academiaDeBairro.buscarAluno("1000").getNome());
         } catch (AlunoNaoEncontradoException e) {
             System.out.println(e.getMessage());
         }
+*/
     }
 }
