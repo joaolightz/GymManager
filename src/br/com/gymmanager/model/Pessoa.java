@@ -9,6 +9,7 @@ public class Pessoa {
     private final String cpf;
     private final static Map<String, Pessoa> mapaPessoasPorNome = new HashMap<>();
     private final static Map<String, Pessoa> mapaPessoasPorCpf = new HashMap<>();
+    private final static Set<Pessoa> listaPessoas = new LinkedHashSet<>();
 
     public Pessoa(String nome, String cpf) {
         if(mapaPessoasPorCpf.containsKey(cpf)) {
@@ -16,6 +17,7 @@ public class Pessoa {
         }
         this.nome = nome;
         this.cpf = cpf;
+        listaPessoas.add(this);
         mapaPessoasPorNome.put(nome, this);
         mapaPessoasPorCpf.put(cpf, this);
     }
@@ -50,6 +52,12 @@ public class Pessoa {
 
     @Override
     public String toString() {
-        return super.toString();
+        StringBuilder sb = new StringBuilder();
+        List<Pessoa> copia = new ArrayList<>(listaPessoas);
+        sb.append("| Lista de Pessoas: \n");
+        for(Pessoa p : copia) {
+            sb.append("- Nome: " + sb.append(p.getNome()) + " | CPF: " + sb.append(p.getCpf()) + " \n");
+        }
+        return sb.toString();
     }
 }
