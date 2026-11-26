@@ -10,7 +10,6 @@ public class Academia {
     private final Map<String, Aluno> mapaAlunos = new HashMap<>();
     private final Set<Aluno> listaAlunos = new LinkedHashSet<>();
     final Set<Aluno> checkIns = new LinkedHashSet<>();
-    private int matriculados;
 
     public void matricular(Aluno a, Plano p) throws AlunoJaExistenteException {
         if(listaAlunos.contains(a)) {
@@ -20,18 +19,18 @@ public class Academia {
         listaAlunos.add(a);
         mapaAlunos.put(a.getCpf(), a);
         a.setPlano(p);
-        matriculados++;
     }
     public Aluno buscarAluno(String cpf) throws AlunoNaoEncontradoException {
-        if(mapaAlunos.get(cpf) != null) {
-            return mapaAlunos.get(cpf);
+        Aluno alunoBusca = mapaAlunos.get(cpf);
+        if(alunoBusca != null) {
+            return alunoBusca;
         } else {
             throw new AlunoNaoEncontradoException();
         }
     }
 
     public int getMatriculados() {
-        return matriculados;
+        return listaAlunos.size();
     }
 
     public List<Aluno> alunosPorNome() {
