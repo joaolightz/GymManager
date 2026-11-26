@@ -2,6 +2,7 @@ package br.com.gymmanager.model;
 
 import br.com.gymmanager.exceptions.AlunoJaExistenteException;
 import br.com.gymmanager.exceptions.AlunoNaoEncontradoException;
+import br.com.gymmanager.exceptions.PlanoInvalidoException;
 
 import java.util.*;
 
@@ -15,6 +16,7 @@ public class Academia {
         if(listaAlunos.contains(a)) {
             throw new AlunoJaExistenteException();
         }
+        if(p == null) throw new PlanoInvalidoException("Plano inválido na matrícula");
         listaAlunos.add(a);
         mapaAlunos.put(a.getCpf(), a);
         a.setPlano(p);
