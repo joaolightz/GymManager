@@ -9,17 +9,15 @@ public class Pessoa {
     private String cpf;
     private static Map<String, Pessoa> mapaPessoasPorNome = new HashMap<>();
     private static Map<String, Pessoa> mapaPessoasPorCpf = new HashMap<>();
-    private static List<Pessoa> listaPessoas = new ArrayList<>();
 
     public Pessoa(String nome, String cpf) {
         if(mapaPessoasPorCpf.containsKey(cpf)) {
             throw new CpfExistenteException();
         }
-        mapaPessoasPorNome.put(nome, this);
-        mapaPessoasPorCpf.put(cpf, this);
-        listaPessoas.add(this);
         this.nome = nome;
         this.cpf = cpf;
+        mapaPessoasPorNome.put(nome, this);
+        mapaPessoasPorCpf.put(cpf, this);
     }
 
     public Pessoa buscarPessoa(String name) {
@@ -32,10 +30,6 @@ public class Pessoa {
 
     public String getNome() {
         return nome;
-    }
-
-    public void setCpf(String cpf) {
-        this.cpf = cpf;
     }
 
     public String getCpf() {

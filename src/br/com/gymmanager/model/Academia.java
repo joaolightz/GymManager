@@ -6,8 +6,8 @@ import java.util.*;
 
 public class Academia {
     private Map<String, Aluno> mapaAlunos = new HashMap<>();
-    private List<Aluno> listaAlunos = new ArrayList<>();
-    private short matriculados;
+    private Set<Aluno> listaAlunos = new LinkedHashSet<>();
+    private int matriculados;
 
     public void matricular(Aluno a, Plano p) {
         listaAlunos.add(a);

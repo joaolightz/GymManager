@@ -1,13 +1,15 @@
 package br.com.gymmanager.model;
 
 public class Aluno extends Pessoa implements Comparable<Aluno> {
-    private int matricula;
+    private static int proximaMatricula = 1;
+    private final int matricula;
     private Plano plano;
     private Treino treino;
-    public static byte ordenacao = 1; // Ordenando por padrão por nome
+    protected static byte ordenacao = 1; // Ordenando por padrão por nome
 
     public Aluno(String nome, String cpf) {
         super(nome, cpf);
+        this.matricula = proximaMatricula++;
     }
 
     public double calcularMensalidade() {
