@@ -24,22 +24,13 @@ public class Aluno extends Pessoa {
         treino = t;
     }
 
-    public void setPlano(Plano plano) {
-        this.plano = plano;
-    }
-
-    public String nomePlano() {
-        String namePlano = "Unkown";
-        if(plano instanceof PlanoMensal) namePlano = "Mensal";
-        if(plano instanceof PlanoTrimestral) namePlano = "Trimestral";
-        if(plano instanceof PlanoAnual) namePlano = "Anual";
-
-        return namePlano;
+    public Plano getPlano() {
+        return plano;
     }
 
     @Override
     public String toString() {
-        String message = "| Aluno: " + getNome() + " | Plano: " + nomePlano() + " | Mensalidade: " + calcularMensalidade() + " |\n";
+        String message = "| Aluno: " + getNome() + " | Plano: " + plano.getNome() + " | Mensalidade: " + calcularMensalidade() + " |\n";
         message += "Treino: " + treino.getObjetivo() + "\n";
         message += treino.getExercicios();
         return message;

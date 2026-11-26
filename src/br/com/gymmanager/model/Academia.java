@@ -45,7 +45,7 @@ public class Academia {
 
     public List<Aluno> alunosPorPlano() {
         List<Aluno> copia = new ArrayList<>(listaAlunos);
-        copia.sort(Comparator.comparing(Aluno::nomePlano));
+        copia.sort(Comparator.comparing(a -> a.getPlano().getNome()));
         return copia;
     }
 

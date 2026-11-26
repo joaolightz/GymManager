@@ -4,5 +4,14 @@ import br.com.gymmanager.interfaces.Pagavel;
 
 public abstract class Plano implements Pagavel {
     private String nome;
-    private double valorBase = 149.90;
+    protected double valorBase = 149.90;
+
+    Plano(String nomePlano)
+    {
+        this.nome = nomePlano;
+    }
+
+    public String getNome() {
+        return nome;
+    }
 }
