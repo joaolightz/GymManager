@@ -9,9 +9,4 @@ public class PlanoMensal extends Plano {
     public double calculaValor() {
         return this.valorBase;
     }
-
-    @Override
-    public boolean estaEmDia() {
-        return false;
-    }
 }

@@ -16,8 +16,14 @@ public class Aluno extends Pessoa {
         return this.plano.calculaValor();
     }
 
-    public void fazerCheckin() {
+    public void fazerCheckin(Academia p) {
+        if(plano.estaEmDia()) {
+            p.checkIns.add(this);
+        }
+    }
 
+    public void fazerCheckout(Academia p) {
+        p.checkIns.remove(this);
     }
 
     public int getMatricula() {

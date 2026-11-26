@@ -14,4 +14,9 @@ public abstract class Plano implements Pagavel {
     public String getNome() {
         return nome;
     }
+
+    @Override
+    public boolean estaEmDia() {
+        return true;
+    }
 }
