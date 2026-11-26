@@ -10,19 +10,17 @@ import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
-        Aluno a1 = new Aluno("João", "1000");
-        Aluno a2 = new Aluno("Kemilly", "1001");
-        Aluno a3 = new Aluno("Beatriz", "1002");
-        Aluno a4 = new Aluno("Alice", "1003");
-        Instrutor i1 = new Instrutor("João Victor", "1004");
-
-/*
+        Aluno a1 = null; Aluno a2 = null; Aluno a3 = null; Aluno a4 = null; Aluno a5 = null;
         try {
-            Aluno a5 = new Aluno("Roberval", "1000"); // CPF Duplicado
+            a1 = new Aluno("João", "1000");
+            a2 = new Aluno("Kemilly", "1001");
+            a3 = new Aluno("Beatriz", "1002");
+            a4 = new Aluno("Alice", "1003");
+            a5 = new Aluno("Nobru", "1000");
         } catch (CpfExistenteException e) {
             System.out.println("\nErro: " + e.getMessage() + "\n");
         }
-*/
+        Instrutor i1 = new Instrutor("João Victor", "1004");
 
         Academia academiaDeBairro = new Academia();
         try {
@@ -30,8 +28,9 @@ public class Main {
             academiaDeBairro.matricular(a2, new PlanoMensal());
             academiaDeBairro.matricular(a3, new PlanoTrimestral());
             academiaDeBairro.matricular(a4, new PlanoAnual());
+            academiaDeBairro.matricular(a1, new PlanoAnual());
         } catch (AlunoJaExistenteException e) {
-            System.out.println(e.getMessage());
+            System.out.println("Erro: " + e.getMessage() + "\n");
         }
 
         List<Exercicio> listaExercicios = new ArrayList<>();
@@ -46,12 +45,11 @@ public class Main {
         // System.out.println(a1.toString()); Imprime as informações e treino do aluno 1
 
         System.out.println(academiaDeBairro.toString(academiaDeBairro.alunosPorMatricula())); // Imprime a lista de alunos da academia
-/*
+
         try {
-            System.out.println("Resultado da Busca: " + academiaDeBairro.buscarAluno("1000").getNome());
+            System.out.println("Resultado da Busca: " + academiaDeBairro.buscarAluno("5000").getNome());
         } catch (AlunoNaoEncontradoException e) {
-            System.out.println(e.getMessage());
+            System.out.println("Erro: " + e.getMessage() + "\n");
         }
-*/
     }
 }

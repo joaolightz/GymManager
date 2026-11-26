@@ -5,7 +5,6 @@ public class Aluno extends Pessoa {
     private final int matricula;
     private Plano plano;
     private Treino treino;
-    protected static byte ordenacao = 1; // Ordenando por padrão por nome
 
     public Aluno(String nome, String cpf) {
         super(nome, cpf);
@@ -45,8 +44,10 @@ public class Aluno extends Pessoa {
     @Override
     public String toString() {
         String message = "| Aluno: " + getNome() + " (" + getMatricula() + ") | Plano: " + plano.getNome() + " | Mensalidade: " + calcularMensalidade() + " |\n";
-        message += "Treino: " + treino.getObjetivo() + "\n";
-        message += treino.getExercicios();
+        if(this.treino != null) {
+            message += "Treino: " + treino.getObjetivo() + "\n";
+            message += treino.getExercicios();
+        }
         return message;
     }
 }

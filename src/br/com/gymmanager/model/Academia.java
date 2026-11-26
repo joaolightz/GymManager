@@ -9,7 +9,7 @@ import java.util.*;
 public class Academia {
     private final Map<String, Aluno> mapaAlunos = new HashMap<>();
     private final Set<Aluno> listaAlunos = new LinkedHashSet<>();
-    final Set<Aluno> checkIns = new LinkedHashSet<>();
+    public final Set<Aluno> checkIns = new LinkedHashSet<>();
 
     public void matricular(Aluno a, Plano p) throws AlunoJaExistenteException {
         if(listaAlunos.contains(a)) {
@@ -59,6 +59,7 @@ public class Academia {
 
     public String toString(List<Aluno> ordenacao) {
         StringBuilder sb = new StringBuilder();
+        sb.append("Lista de Alunos: \n");
         for(Aluno a : ordenacao) {
             sb.append("| Aluno: ").append(a.getNome()).append(" (").append(a.getMatricula()).append(") ");
             sb.append("| Mensalidade: ").append(a.calcularMensalidade()).append(" | Plano: ").append(a.getPlano().getNome());
