@@ -81,6 +81,7 @@ public class Academia {
         int count = 0;
         System.out.println("Lista de Inadimplentes:");
         for(Aluno a : listaAlunos) {
+            inadimplentes.clear();
             if(a.getPlano().getDuracao() <= 0) {
                 inadimplentes.add(a);
                 count++;
