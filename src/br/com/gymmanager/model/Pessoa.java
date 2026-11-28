@@ -56,7 +56,7 @@ public class Pessoa {
         List<Pessoa> copia = new ArrayList<>(listaPessoas);
         sb.append("| Lista de Pessoas: \n");
         for(Pessoa p : copia) {
-            sb.append("- Nome: " + sb.append(p.getNome()) + " | CPF: " + sb.append(p.getCpf()) + " \n");
+            sb.append("- Nome: ").append(p.getNome()).append(" | CPF: ").append(p.getCpf()).append(" \n");
         }
         return sb.toString();
     }
