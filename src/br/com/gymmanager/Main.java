@@ -21,12 +21,20 @@ public class Main {
         }
 
         Instrutor i1 = new Instrutor("João Victor", "1004", "Hipertrofia");
+        Instrutor i2 = new Instrutor("John Cena", "1005", "Emagrecimento");
 
         try {
             academiaDeBairro.cadastrarInstrutor(i1);
+            // academiaDeBairro.cadastrarInstrutor(i2);
             academiaDeBairro.cadastrarInstrutor(i1); // Instrutor já cadastrado
         } catch (InstrutorJaExistente e) {
             System.out.println("Erro: " + e.getMessage() + "\n");
+        }
+
+        try {
+            academiaDeBairro.removerInstrutor(i2); // Erro: instrutor nao encontrado, nao foi cadastrado
+        } catch (InstrutorNaoEncontradoException e) {
+            System.out.println(e.getMessage());
         }
 
         try {

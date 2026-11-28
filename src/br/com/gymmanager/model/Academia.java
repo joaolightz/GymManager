@@ -76,6 +76,15 @@ public class Academia {
         return copia;
     }
 
+    public void removerInstrutor(Instrutor instrutor) throws InstrutorNaoEncontradoException {
+        if(!listaInstrutores.contains(instrutor)) {
+            throw new InstrutorNaoEncontradoException();
+        }
+        listaInstrutores.remove(instrutor);
+        mapaInstrutores.remove(instrutor.getCpf());
+        System.out.println("Instrutor " + instrutor.getNome() + " removido.");
+    }
+
     public String listarInadimplentes() throws SemInadimplentesException {
         StringBuilder sb = new StringBuilder();
         int count = 0;
