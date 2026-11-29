@@ -107,6 +107,7 @@ public class Academia {
             }
         }
         if(count == 0) throw new SemInadimplentesException();
+
         return sb.toString();
     }
 

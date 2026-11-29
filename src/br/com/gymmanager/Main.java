@@ -115,16 +115,68 @@ public class Main {
                     break;
                 }
                 case 2: {
-
+                    break;
                 }
                 case 3: {
-
+                    System.out.println("Escolha a ordem da lista:");
+                    System.out.println("1. Alfabética");
+                    System.out.println("2. Matrícula numerada");
+                    System.out.println("3. Valor de Mensalidade");
+                    System.out.println("4. Planos");
+                    System.out.println("0. Voltar");
+                    int ordem = lerInt(scanner);
+                    switch (ordem) {
+                        case 1: {
+                            StringBuilder sb = new StringBuilder();
+                            for(Aluno x : academia.alunosPorNome()) {
+                                sb.append(x.toString());
+                            }
+                            System.out.println(sb.toString().trim());
+                            break;
+                        }
+                        case 2: {
+                            StringBuilder sb = new StringBuilder();
+                            for(Aluno x : academia.alunosPorMatricula()) {
+                                sb.append(x.toString());
+                            }
+                            System.out.println(sb.toString().trim());
+                            break;
+                        }
+                        case 3: {
+                            StringBuilder sb = new StringBuilder();
+                            for(Aluno x : academia.alunosPorMensalidade()) {
+                                sb.append(x.toString());
+                            }
+                            System.out.println(sb.toString().trim());
+                            break;
+                        }
+                        case 4: {
+                            StringBuilder sb = new StringBuilder();
+                            for(Aluno x : academia.alunosPorPlano()) {
+                                sb.append(x.toString());
+                            }
+                            System.out.println(sb.toString().trim());
+                            break;
+                        }
+                        case 0: {
+                            break;
+                        }
+                        default: {
+                            System.out.println("Erro: opção inválida");
+                            break;
+                        }
+                    }
+                    break;
                 }
                 case 4: {
-
+                    break;
                 }
                 case 5: {
-
+                    break;
+                }
+                default: {
+                    System.out.println("Erro: opção inválida.");
+                    break;
                 }
             }
         } while (i != 0);
