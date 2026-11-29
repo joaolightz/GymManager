@@ -118,6 +118,16 @@ public class Main {
                     break;
                 }
                 case 2: {
+                    System.out.println("Digite o CPF de busca: ");
+                    String cpf = scanner.nextLine();
+                    try {
+                        Aluno aluno = academia.buscarAluno(cpf);
+                        System.out.println("[Aluno Encontrado]: " + aluno.getNome() +
+                                " (Matrícula: " + aluno.getMatricula() + " | " + aluno.getPlano().getNome() +
+                                " - Duração: " + aluno.getPlano().getDuracao() + " dias) | CPF: " + aluno.getCpf());
+                    } catch (AlunoNaoEncontradoException e) {
+                        System.out.println(e.getMessage());
+                    }
                     break;
                 }
                 case 3: {
