@@ -48,7 +48,86 @@ public class Main {
         } while(i != 0);
     }
     public static void menuAlunos(Academia academia, Scanner scanner) {
+        int i;
+        do {
+            System.out.println("========== " + academia.getNome() + " - Alunos ==========");
+            System.out.println("1. Cadastrar e matricular (nome, CPF, plano)");
+            System.out.println("2. Buscar por CPF");
+            System.out.println("3. Listar (por nome / matrícula / mensalidade / plano)");
+            System.out.println("4. Renovar plano");
+            System.out.println("5. Cancelar plano");
+            System.out.println("0. Voltar");
+            i = lerInt(scanner);
+            switch (i) {
+                case 1: {
+                    String nome, cpf;
+                    int plano;
+                    boolean matriculado = false, cancelado = false;
+                    Plano instancePlano = null;
+                    do {
+                        System.out.println("Digite o nome do aluno: ");
+                        nome = scanner.nextLine();
+                        System.out.println("Digite o CPF do aluno: ");
+                        cpf = scanner.nextLine();
+                        System.out.println("Informe o plano do aluno:");
+                        System.out.println("1. Mensal");
+                        System.out.println("2. Trimestral");
+                        System.out.println("3. Anual");
+                        System.out.println("0. Corrigir nome/CPF");
+                        System.out.println("9. Cancelar cadastro");
+                        plano = lerInt(scanner);
+                        switch(plano) {
+                            case 0: {
+                                break;
+                            }
+                            case 1: {
+                                instancePlano = new PlanoMensal();
+                                matriculado = true;
+                                break;
+                            }
+                            case 2: {
+                                instancePlano = new PlanoTrimestral();
+                                matriculado = true;
+                                break;
+                            }
+                            case 3: {
+                                instancePlano = new PlanoAnual();
+                                matriculado = true;
+                                break;
+                            }
+                            case 9: {
+                                cancelado = true;
+                                break;
+                            }
+                            default: {
+                                System.out.println("Erro: Opção inválida.");
+                            }
+                        }
+                    } while (!matriculado && !cancelado);
+                    if(cancelado) break;
+                    try {
+                        Aluno aluno = new Aluno(nome, cpf);
+                        academia.matricular(aluno, instancePlano);
+                        System.out.println("Aluno " + nome + " registrado com sucesso.");
+                    } catch (AlunoJaExistenteException | CpfExistenteException | PlanoInvalidoException e) {
+                        System.out.println(e.getMessage());
+                    }
+                    break;
+                }
+                case 2: {
 
+                }
+                case 3: {
+
+                }
+                case 4: {
+
+                }
+                case 5: {
+
+                }
+            }
+        } while (i != 0);
     }
     public static void menuInstrutores(Academia academia, Scanner scanner) {
 
