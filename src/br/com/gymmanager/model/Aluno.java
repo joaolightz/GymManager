@@ -47,7 +47,7 @@ public class Aluno extends Pessoa {
 
     @Override
     public String toString() {
-        String message = "| Aluno: " + getNome() + " (" + getMatricula() + ") | Plano: " + plano.getNome() + " | Mensalidade: " + calcularMensalidade() + " |\n";
+        String message = "| Aluno: " + getNome() + " (" + getMatricula() + ") | Plano: " + plano.getNome() + " (Dias restantes: " + plano.getDuracao() + ") | Mensalidade: " + calcularMensalidade() + " |\n";
         if(this.treino != null) {
             message += "Treino: " + treino.getObjetivo() + "\n";
             message += treino.getExercicios();

@@ -172,6 +172,30 @@ public class Main {
                     break;
                 }
                 case 4: {
+                    int opcao;
+                    System.out.println("Digite o CPF do aluno: ");
+                    String cpf = scanner.nextLine();
+                    try {
+                        Aluno aluno = academia.buscarAluno(cpf);
+                        do {
+                            System.out.println("Aluno: " + aluno.getNome() +
+                                    " | Modalidade: " + aluno.getPlano().getNome() +
+                                    " | Duração: " + aluno.getPlano().getDuracao() + " dias");
+                            System.out.println("Confirme a renovação da mensalidade do aluno, os dias restantes do plano serão somados à renovação.");
+                            System.out.println("1. Renovar");
+                            System.out.println("0. Cancelar");
+                            opcao = lerInt(scanner);
+                            if(opcao == 1) {
+                                aluno.getPlano().renovarAssinatura();
+                                System.out.println(aluno.getPlano().getNome() + " de " + aluno.getNome() + " renovado com sucesso. " +
+                                        "(Nova Duração: " + aluno.getPlano().getDuracao() + " dias).");
+                                break;
+                            }
+                        } while (opcao != 0);
+                        break;
+                    } catch (AlunoNaoEncontradoException e) {
+                        System.out.println(e.getMessage());
+                    }
                     break;
                 }
                 case 5: {

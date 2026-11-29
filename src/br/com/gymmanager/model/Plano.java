@@ -28,7 +28,7 @@ public abstract class Plano implements Pagavel {
     }
 
     protected void setDuracao(int duracao) {
-        this.duracao = duracao;
+        this.duracao += duracao;
     }
 
     @Override
