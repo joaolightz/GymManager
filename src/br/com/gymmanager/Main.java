@@ -59,6 +59,9 @@ public class Main {
             System.out.println("0. Voltar");
             i = lerInt(scanner);
             switch (i) {
+                case 0: {
+                    break;
+                }
                 case 1: {
                     String nome, cpf;
                     int plano;
@@ -126,6 +129,9 @@ public class Main {
                     System.out.println("0. Voltar");
                     int ordem = lerInt(scanner);
                     switch (ordem) {
+                        case 0: {
+                            break;
+                        }
                         case 1: {
                             StringBuilder sb = new StringBuilder();
                             for(Aluno x : academia.alunosPorNome()) {
@@ -158,9 +164,6 @@ public class Main {
                             System.out.println(sb.toString().trim());
                             break;
                         }
-                        case 0: {
-                            break;
-                        }
                         default: {
                             System.out.println("Erro: opção inválida");
                             break;
@@ -172,6 +175,25 @@ public class Main {
                     break;
                 }
                 case 5: {
+                    int opcao;
+                    System.out.println("Digite o CPF do aluno: ");
+                    String cpf = scanner.nextLine();
+                    try {
+                        Aluno aluno = academia.buscarAluno(cpf);
+                        do {
+                            System.out.println("- Você tem certeza que quer cancelar o plano?");
+                            System.out.println("1. Confirmar");
+                            System.out.println("0. Cancelar");
+                            opcao = lerInt(scanner);
+                            if(opcao == 1) {
+                                aluno.getPlano().cancelarPlano();
+                                System.out.println("Plano de " + aluno.getNome() + " cancelado.");
+                                break;
+                            }
+                        } while(opcao != 0);
+                    } catch (AlunoNaoEncontradoException e) {
+                        System.out.println(e.getMessage());
+                    }
                     break;
                 }
                 default: {

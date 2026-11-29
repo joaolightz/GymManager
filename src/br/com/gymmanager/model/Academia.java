@@ -85,6 +85,12 @@ public class Academia {
         return copia;
     }
 
+    public void removerAluno(Aluno aluno) {
+        listaAlunos.remove(aluno);
+        mapaAlunos.remove(aluno.getCpf());
+        System.out.println("Matrícula de " + aluno.getNome() + " cancelada.");
+    }
+
     public void removerInstrutor(Instrutor instrutor) throws InstrutorNaoEncontradoException {
         if(!listaInstrutores.contains(instrutor)) {
             throw new InstrutorNaoEncontradoException();

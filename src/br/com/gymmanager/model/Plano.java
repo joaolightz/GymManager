@@ -32,7 +32,8 @@ public abstract class Plano implements Pagavel {
     }
 
     @Override
-    public void cancelarAssinatura() {
-        duracao = 0;
+    public void cancelarPlano() {
+        nome = "Sem Plano";
+        valorBase = 0;
     }
 }

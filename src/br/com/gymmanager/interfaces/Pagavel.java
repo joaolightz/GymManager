@@ -4,5 +4,5 @@ public interface Pagavel {
     double calculaValor();
     boolean estaEmDia();
     void renovarAssinatura();
-    void cancelarAssinatura();
+    void cancelarPlano();
 }
