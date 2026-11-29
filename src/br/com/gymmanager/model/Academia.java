@@ -5,6 +5,7 @@ import br.com.gymmanager.exceptions.*;
 import java.util.*;
 
 public class Academia {
+    private String nome;
     private final Map<String, Aluno> mapaAlunos = new HashMap<>();
     private final Set<Aluno> listaAlunos = new LinkedHashSet<>();
     private final Map<String, Instrutor> mapaInstrutores = new HashMap<>();
@@ -12,12 +13,20 @@ public class Academia {
     private final List<Aluno> inadimplentes = new ArrayList<>();
     public final Set<Aluno> checkIns = new LinkedHashSet<>();
 
+    public Academia(String nome) {
+        this.nome = nome;
+    }
+
     public void cadastrarInstrutor(Instrutor i) throws InstrutorJaExistente {
         if(listaInstrutores.contains(i)) {
             throw new InstrutorJaExistente();
         }
         listaInstrutores.add(i);
         mapaInstrutores.put(i.getCpf(), i);
+    }
+
+    public String getNome() {
+        return nome;
     }
 
     public void matricular(Aluno a, Plano p) throws AlunoJaExistenteException {
