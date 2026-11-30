@@ -10,7 +10,7 @@ public class Academia {
     private final Set<Aluno> listaAlunos = new LinkedHashSet<>();
     private final Map<String, Instrutor> mapaInstrutores = new HashMap<>();
     private final Set<Instrutor> listaInstrutores = new LinkedHashSet<>();
-    private final List<Aluno> inadimplentes = new ArrayList<>();
+    private final List<Aluno> listaInadimplentes = new ArrayList<>();
     public final Set<Aluno> checkIns = new LinkedHashSet<>();
 
     public Academia(String nome) {
@@ -88,8 +88,13 @@ public class Academia {
     public void removerAluno(Aluno aluno) {
         listaAlunos.remove(aluno);
         mapaAlunos.remove(aluno.getCpf());
+        checkIns.remove(aluno);
         aluno.removerPessoa(aluno);
         System.out.println("Matrícula de " + aluno.getNome() + " cancelada.");
+    }
+
+    public void adicionarInadimplente(Aluno aluno) {
+        listaInadimplentes.add(aluno);
     }
 
     public void removerInstrutor(Instrutor instrutor) throws InstrutorNaoEncontradoException {
@@ -103,30 +108,24 @@ public class Academia {
     }
 
     public String listarInadimplentes() throws SemInadimplentesException {
-        StringBuilder sb = new StringBuilder();
-        int count = 0;
-        System.out.println("Lista de Inadimplentes:");
-        for(Aluno a : listaAlunos) {
-            inadimplentes.clear();
-            if(a.getPlano().getDuracao() <= 0) {
-                inadimplentes.add(a);
-                count++;
-                sb.append("| Inadimplente: ").append(a.getNome()).append("\n");
-            }
+        if(listaInadimplentes.isEmpty()) {
+            throw new SemInadimplentesException();
         }
-        if(count == 0) throw new SemInadimplentesException();
-
+        StringBuilder sb = new StringBuilder();
+        System.out.println("Lista de Inadimplentes:");
+        for(Aluno a : listaInadimplentes) {
+            sb.append("| Inadimplente: ").append(a.getNome()).append("\n");
+        }
+        sb.append("Inadimplentes: ").append(listaInadimplentes.size());
         return sb.toString();
     }
 
     public void removerInadimplentes() {
-        for(Aluno a : inadimplentes) {
+        for(Aluno a : listaInadimplentes) {
             System.out.println("Inadimplente: " + a.getNome() + " (" + a.getPlano().getNome() + ") removido.");
-            listaAlunos.remove(a);
-            mapaAlunos.remove(a.getCpf());
-            checkIns.remove(a);
+            this.removerAluno(a);
         }
-        inadimplentes.clear();
+        listaInadimplentes.clear();
     }
 
     public String toString(List<Aluno> ordenacao) {

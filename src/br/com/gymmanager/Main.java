@@ -220,7 +220,8 @@ public class Main {
                             System.out.println("0. Cancelar");
                             opcao = lerInt(scanner);
                             if(opcao == 1) {
-                                aluno.getPlano().cancelarPlano();
+                                aluno.getPlano().vencerPlano(); // Remover depois
+                                academia.adicionarInadimplente(aluno);
                                 System.out.println("Plano de " + aluno.getNome() + " cancelado.");
                                 break;
                             }

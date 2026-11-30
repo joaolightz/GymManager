@@ -27,6 +27,11 @@ public abstract class Plano implements Pagavel {
         return false;
     }
 
+    public void vencerPlano() { // Ilustrar sistema de inadimplentes (remover depois)
+        this.cancelarPlano();
+        this.duracao = 0;
+    }
+
     protected void setDuracao(int duracao) {
         this.duracao += duracao;
     }
