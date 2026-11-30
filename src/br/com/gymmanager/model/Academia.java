@@ -85,12 +85,18 @@ public class Academia {
         return copia;
     }
 
+    public boolean existeInadimplentes() throws SemInadimplentesException  {
+        if(!listaInadimplentes.isEmpty()) return false;
+        else {
+            throw new SemInadimplentesException();
+        }
+    }
+
     public void removerAluno(Aluno aluno) {
         listaAlunos.remove(aluno);
         mapaAlunos.remove(aluno.getCpf());
         checkIns.remove(aluno);
         aluno.removerPessoa(aluno);
-        System.out.println("Matrícula de " + aluno.getNome() + " cancelada.");
     }
 
     public void adicionarInadimplente(Aluno aluno) {
@@ -112,11 +118,11 @@ public class Academia {
             throw new SemInadimplentesException();
         }
         StringBuilder sb = new StringBuilder();
-        System.out.println("Lista de Inadimplentes:");
+        sb.append("Lista de Inadimplentes:");
         for(Aluno a : listaInadimplentes) {
-            sb.append("| Inadimplente: ").append(a.getNome()).append("\n");
+            sb.append("\n| Inadimplente: ").append(a.getNome());
         }
-        sb.append("Inadimplentes: ").append(listaInadimplentes.size());
+        sb.append("\nTotal de Inadimplentes: ").append(listaInadimplentes.size());
         return sb.toString();
     }
 

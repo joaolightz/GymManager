@@ -220,8 +220,8 @@ public class Main {
                             System.out.println("0. Cancelar");
                             opcao = lerInt(scanner);
                             if(opcao == 1) {
-                                aluno.getPlano().vencerPlano(); // Remover depois
                                 academia.adicionarInadimplente(aluno);
+                                aluno.getPlano().vencerPlano(); // Remover depois
                                 System.out.println("Plano de " + aluno.getNome() + " cancelado.");
                                 break;
                             }
@@ -245,7 +245,33 @@ public class Main {
 
     }
     public static void menuInadimplentes(Academia academia, Scanner scanner) {
-
+        int opcao;
+        do {
+            System.out.println("========== " + academia.getNome() + " - Inadimplência ==========");
+            System.out.println("1. Listar inadimplentes");
+            System.out.println("2. Remover inadimplentes");
+            System.out.println("0. Voltar");
+            opcao = lerInt(scanner);
+            switch (opcao) {
+                case 1: {
+                    try {
+                        System.out.println(academia.listarInadimplentes());
+                    } catch (SemInadimplentesException e) {
+                        System.out.println(e.getMessage());
+                    }
+                    break;
+                }
+                case 2: {
+                    try {
+                        academia.existeInadimplentes();
+                        academia.removerInadimplentes();
+                        System.out.println("Todos os alunos inadimplentes foram removidos do sistema da academia.");
+                    } catch (SemInadimplentesException e) {
+                        System.out.println(e.getMessage());
+                    }
+                }
+            }
+        } while (opcao != 0);
     }
     public static int lerInt(Scanner scanner) {
         int i;
