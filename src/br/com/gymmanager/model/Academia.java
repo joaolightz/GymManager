@@ -88,6 +88,7 @@ public class Academia {
     public void removerAluno(Aluno aluno) {
         listaAlunos.remove(aluno);
         mapaAlunos.remove(aluno.getCpf());
+        aluno.removerPessoa(aluno);
         System.out.println("Matrícula de " + aluno.getNome() + " cancelada.");
     }
 
@@ -95,6 +96,7 @@ public class Academia {
         if(!listaInstrutores.contains(instrutor)) {
             throw new InstrutorNaoEncontradoException();
         }
+        instrutor.removerPessoa(instrutor);
         listaInstrutores.remove(instrutor);
         mapaInstrutores.remove(instrutor.getCpf());
         System.out.println("Instrutor " + instrutor.getNome() + " removido.");

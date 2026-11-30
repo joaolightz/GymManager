@@ -5,7 +5,7 @@ out/
 .kotlin
 .idea/
 
-GymManager.iml
+*.iml
 
 ### Eclipse ###
 .apt_generated
