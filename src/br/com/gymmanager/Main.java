@@ -239,7 +239,63 @@ public class Main {
         } while (i != 0);
     }
     public static void menuInstrutores(Academia academia, Scanner scanner) {
-
+        int i;
+        do {
+            System.out.println("========== " + academia.getNome() + " - Instrutores ==========");
+            System.out.println("1. Cadastrar");
+            System.out.println("2. Buscar por CPF");
+            System.out.println("3. Remover");
+            System.out.println("4. Montar treino para aluno");
+            System.out.println("0. Voltar");
+            i = lerInt(scanner);
+            switch(i) {
+                case 1: {
+                    int opcao;
+                    boolean cadastrado = false;
+                    do {
+                        System.out.println("Digite o nome do Instrutor: ");
+                        String nome = scanner.nextLine();
+                        System.out.println("Digite o CPF do Instrutor: ");
+                        String cpf = scanner.nextLine();
+                        System.out.println("Digite a especialidade do Instrutor: ");
+                        String especialidade = scanner.nextLine();
+                        System.out.println("Nome: " + nome + " - CPF: " + cpf + " | Especialidade: " + especialidade);
+                        System.out.println("1. Confirmar");
+                        System.out.println("0. Corrigir nome/CPF/especialidade");
+                        System.out.println("9. Cancelar cadastro");
+                        opcao = lerInt(scanner);
+                        switch (opcao) {
+                            case 1: {
+                                try {
+                                    Instrutor instrutor = new Instrutor(nome, cpf, especialidade);
+                                    academia.cadastrarInstrutor(instrutor);
+                                    System.out.println("Instrutor " + nome + " registrado no sistema.");
+                                    cadastrado = true;
+                                } catch (CpfExistenteException | InstrutorJaExistente e) {
+                                    System.out.println(e.getMessage());
+                                }
+                                break;
+                            }
+                            case 9: {
+                                System.out.println("- Cadastro de Instrutor cancelado");
+                                cadastrado = true;
+                                break;
+                            }
+                        }
+                    } while (!cadastrado);
+                    break;
+                }
+                case 2: {
+                    break;
+                }
+                case 3: {
+                    break;
+                }
+                case 4: {
+                    break;
+                }
+            }
+        } while(i != 0);
     }
     public static void menuCheck(Academia academia, Scanner scanner) {
 
