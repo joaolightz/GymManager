@@ -286,6 +286,16 @@ public class Main {
                     break;
                 }
                 case 2: {
+                    System.out.println("Digite o CPF de busca: ");
+                    String cpf = scanner.nextLine();
+                    try {
+                        Instrutor instrutor = academia.buscarInstrutor(cpf);
+                        System.out.println("[Instrutor Encontrado]: " + instrutor.getNome() +
+                                " | CPF: " + instrutor.getCpf() +
+                                " | Especialidade: " + instrutor.getEspecialidade());
+                    } catch (InstrutorNaoEncontradoException e) {
+                        System.out.println(e.getMessage());
+                    }
                     break;
                 }
                 case 3: {
