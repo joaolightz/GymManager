@@ -198,10 +198,42 @@ public class Main {
                             System.out.println("0. Cancelar");
                             opcao = lerInt(scanner);
                             if(opcao == 1) {
-                                aluno.getPlano().renovarAssinatura();
-                                academia.removerInadimplente(aluno);
-                                System.out.println(aluno.getPlano().getNome() + " de " + aluno.getNome() + " renovado com sucesso. " +
-                                        "(Nova Duração: " + aluno.getPlano().getDuracao() + " dias).");
+                                int novoPlano = -1;
+                                if(aluno.getPlano().getNome().equals("Sem Plano")) {
+                                    do {
+                                        System.out.println("Informe o NOVO plano do aluno:");
+                                        System.out.println("1. Mensal");
+                                        System.out.println("2. Trimestral");
+                                        System.out.println("3. Anual");
+                                        System.out.println("0. Cancelar");
+                                        novoPlano = lerInt(scanner);
+                                        switch(novoPlano) {
+                                            case 1: {
+                                                aluno.setPlano(new PlanoMensal());
+                                                break;
+                                            }
+                                            case 2: {
+                                                aluno.setPlano(new PlanoTrimestral());
+                                                break;
+                                            }
+                                            case 3: {
+                                                aluno.setPlano(new PlanoAnual());
+                                                break;
+                                            }
+                                            default: {
+                                                System.out.println("- Plano inválido, selecione um plano correto.");
+                                                break;
+                                            }
+                                        }
+                                    } while(novoPlano < 0 || novoPlano > 3);
+                                } else {
+                                    aluno.getPlano().renovarAssinatura();
+                                }
+                                if(novoPlano != 0) {
+                                    academia.removerInadimplente(aluno);
+                                    System.out.println(aluno.getPlano().getNome() + " de " + aluno.getNome() + " renovado com sucesso. " +
+                                            "(Nova Duração: " + aluno.getPlano().getDuracao() + " dias).");
+                                }
                                 break;
                             }
                         } while (opcao != 0);
