@@ -216,6 +216,10 @@ public class Main {
                     String cpf = scanner.nextLine();
                     try {
                         Aluno aluno = academia.buscarAluno(cpf);
+                        if(!aluno.getPlano().estaEmDia()) {
+                            System.out.println("- Seu plano já está suspenso.");
+                            break;
+                        }
                         do {
                             System.out.println("- Você tem certeza que quer cancelar o plano?");
                             System.out.println("1. Confirmar");
