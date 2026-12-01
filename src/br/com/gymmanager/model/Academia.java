@@ -11,7 +11,7 @@ public class Academia {
     private final Map<String, Instrutor> mapaInstrutores = new HashMap<>();
     private final Set<Instrutor> listaInstrutores = new LinkedHashSet<>();
     private final List<Aluno> listaInadimplentes = new ArrayList<>();
-    public final Set<Aluno> checkIns = new LinkedHashSet<>();
+    private final Set<Aluno> checkList = new LinkedHashSet<>();
 
     public Academia(String nome) {
         this.nome = nome;
@@ -85,6 +85,28 @@ public class Academia {
         return copia;
     }
 
+    public void checkIn(Aluno aluno) throws AlunoJaExistenteException {
+        if(checkList.contains(aluno)) throw new AlunoJaExistenteException();
+        checkList.add(aluno);
+    }
+
+    public void checkOut(Aluno aluno) throws AlunoNaoEncontradoException {
+        if(!checkList.contains(aluno)) throw new AlunoNaoEncontradoException();
+        checkList.remove(aluno);
+    }
+
+    public String listarPresentes() {
+        if(checkList.isEmpty()) {
+            return "Não há alunos presentes na academia.";
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append("Lista de alunos presentes na academia: ");
+        for(Aluno a : checkList) {
+            sb.append("\n| ").append(a.getNome());
+        }
+        return sb.toString();
+    }
+
     public boolean existeInadimplentes() throws SemInadimplentesException  {
         if(!listaInadimplentes.isEmpty()) return false;
         else {
@@ -95,7 +117,7 @@ public class Academia {
     public void removerAluno(Aluno aluno) {
         listaAlunos.remove(aluno);
         mapaAlunos.remove(aluno.getCpf());
-        checkIns.remove(aluno);
+        checkList.remove(aluno);
         aluno.removerPessoa(aluno);
     }
 

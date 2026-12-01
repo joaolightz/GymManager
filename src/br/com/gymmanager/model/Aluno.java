@@ -1,5 +1,7 @@
 package br.com.gymmanager.model;
 
+import br.com.gymmanager.exceptions.AlunoJaExistenteException;
+import br.com.gymmanager.exceptions.AlunoNaoEncontradoException;
 import br.com.gymmanager.exceptions.PagamentoAtrasadoException;
 
 public class Aluno extends Pessoa {
@@ -19,14 +21,22 @@ public class Aluno extends Pessoa {
 
     public void fazerCheckin(Academia p) throws PagamentoAtrasadoException {
         if(plano.estaEmDia()) {
-            p.checkIns.add(this);
+            try {
+                p.checkIn(this);
+            } catch (AlunoJaExistenteException e) {
+                System.out.println(e.getMessage());
+            }
         } else {
             throw new PagamentoAtrasadoException();
         }
     }
 
-    public void fazerCheckout(Academia p) {
-        p.checkIns.remove(this);
+    public void fazerCheckout(Academia p) throws AlunoNaoEncontradoException {
+        try {
+            p.checkOut(this);
+        } catch (AlunoNaoEncontradoException e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     public int getMatricula() {

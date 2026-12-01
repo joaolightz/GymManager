@@ -6,6 +6,7 @@ import br.com.gymmanager.model.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+import java.util.function.BooleanSupplier;
 
 public class Main {
     public static void main(String[] args) {
@@ -462,7 +463,48 @@ public class Main {
         } while(i != 0);
     }
     public static void menuCheck(Academia academia, Scanner scanner) {
-
+        int i;
+        do {
+            System.out.println("========== " + academia.getNome() + " - Check-in/Out ==========");
+            System.out.println("1. Fazer check-in");
+            System.out.println("2. Fazer check-out");
+            System.out.println("3. Listar alunos presentes");
+            System.out.println("0. Voltar");
+            i = lerInt(scanner);
+            switch (i) {
+                case 1: {
+                    System.out.println("Digite o CPF do aluno: ");
+                    String cpf = scanner.nextLine();
+                    try {
+                        Aluno aluno = academia.buscarAluno(cpf);
+                        aluno.fazerCheckin(academia);
+                        System.out.println("- " + aluno.getNome() + " check-in sucedido.");
+                    } catch (AlunoNaoEncontradoException | PagamentoAtrasadoException e) {
+                        System.out.println(e.getMessage());
+                    }
+                    break;
+                }
+                case 2: {
+                    System.out.println("Digite o CPF do aluno: ");
+                    String cpf = scanner.nextLine();
+                    try {
+                        Aluno aluno = academia.buscarAluno(cpf);
+                        aluno.fazerCheckout(academia);
+                        System.out.println("- " + aluno.getNome() + " check-out sucedido.");
+                    } catch (AlunoNaoEncontradoException e) {
+                        System.out.println(e.getMessage());
+                    }
+                    break;
+                }
+                case 3: {
+                    System.out.println(academia.listarPresentes());
+                    break;
+                }
+                case 0: {
+                    break;
+                }
+            }
+        } while(i != 0);
     }
     public static void menuInadimplentes(Academia academia, Scanner scanner) {
         int opcao;
