@@ -150,4 +150,8 @@ public class Academia {
         }
         return sb.toString();
     }
+
+    public void removerInadimplente(Aluno aluno) {
+        listaInadimplentes.remove(aluno);
+    }
 }

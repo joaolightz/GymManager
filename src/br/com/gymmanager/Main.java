@@ -199,6 +199,7 @@ public class Main {
                             opcao = lerInt(scanner);
                             if(opcao == 1) {
                                 aluno.getPlano().renovarAssinatura();
+                                academia.removerInadimplente(aluno);
                                 System.out.println(aluno.getPlano().getNome() + " de " + aluno.getNome() + " renovado com sucesso. " +
                                         "(Nova Duração: " + aluno.getPlano().getDuracao() + " dias).");
                                 break;
