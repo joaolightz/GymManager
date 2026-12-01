@@ -126,11 +126,13 @@ public class Academia {
     }
 
     public void removerInadimplentes() {
-        for(Aluno a : listaInadimplentes) {
+        Iterator<Aluno> iterator = listaInadimplentes.iterator();
+        while(iterator.hasNext()) {
+            Aluno a = iterator.next();
             System.out.println("Inadimplente: " + a.getNome() + " (" + a.getPlano().getNome() + ") removido.");
+            iterator.remove();
             this.removerAluno(a);
         }
-        listaInadimplentes.clear();
     }
 
     public String toString(List<Aluno> ordenacao) {
