@@ -46,6 +46,10 @@ public class Main {
                     menuInadimplentes(academia, scanner);
                     break;
                 }
+                default: {
+                    System.out.println("Erro: opção inválida");
+                    break;
+                }
             }
         } while(i != 0);
     }
@@ -447,6 +451,13 @@ public class Main {
                     } while(continuar);
                     break;
                 }
+                case 0: {
+                    break;
+                }
+                default: {
+                    System.out.println("Erro: opção inválida");
+                    break;
+                }
             }
         } while(i != 0);
     }
@@ -478,6 +489,13 @@ public class Main {
                     } catch (SemInadimplentesException e) {
                         System.out.println(e.getMessage());
                     }
+                }
+                case 0: {
+                    break;
+                }
+                default: {
+                    System.out.println("Erro: opção inválida");
+                    break;
                 }
             }
         } while (opcao != 0);
