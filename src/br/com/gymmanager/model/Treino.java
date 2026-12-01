@@ -20,7 +20,7 @@ public class Treino {
     public String getExercicios() {
         StringBuilder sb = new StringBuilder();
         for(Exercicio ex : exercicios) {
-           sb.append(ex.toString());
+           sb.append(ex.toString()).append("\n");
         }
         return sb.toString();
     }

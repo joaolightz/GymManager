@@ -3,6 +3,8 @@ package br.com.gymmanager;
 import br.com.gymmanager.exceptions.*;
 import br.com.gymmanager.model.*;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -321,6 +323,91 @@ public class Main {
                     break;
                 }
                 case 4: {
+                    List<Exercicio> exercicioLista = new ArrayList<>();
+                    boolean continuar = true;
+                    String cpfInstrutor;
+                    do {
+                        System.out.println("Digite o CPF do Instrutor: ");
+                        cpfInstrutor = scanner.nextLine();
+                        try {
+                            Instrutor instrutor = academia.buscarInstrutor(cpfInstrutor);
+                            System.out.println("- Instrutor: " + instrutor.getNome() + ", digite o CPF do aluno alvo do treino: ");
+                            String cpf = scanner.nextLine();
+                            Aluno aluno = academia.buscarAluno(cpf);
+                            System.out.println("- Aluno: " + aluno.getNome() + ", confirme o destinatário do treino: ");
+                            System.out.println("1. Confirmar");
+                            System.out.println("9. Corrigir dados (cpf)");
+                            System.out.println("0. Cancelar montagem de Treino");
+                            int opcao = lerInt(scanner);
+                            switch (opcao) {
+                                case 1: {
+                                    boolean montagem = true;
+                                    System.out.println("Digite o Objetivo do Treino: ");
+                                    String objetivo = scanner.nextLine();
+                                    do {
+                                        System.out.println("========== " + objetivo + " ==========");
+                                        System.out.println("1. Adicionar Exercicio");
+                                        System.out.println("2. Concluir Montagem");
+                                        System.out.println("0. Cancelar Montagem");
+                                        int opcaoMontagem = lerInt(scanner);
+                                        switch(opcaoMontagem) {
+                                            case 1: {
+                                                System.out.println("Digite o nome do Exercício: ");
+                                                String nomeExercicio = scanner.nextLine();
+                                                System.out.println("Digite a Quantidade de Séries: ");
+                                                String series = scanner.nextLine();
+                                                System.out.println("Digite a Quantidade de Repetições: ");
+                                                String repeticoes = scanner.nextLine();
+                                                Exercicio exercicio = new Exercicio(nomeExercicio, series, repeticoes);
+                                                exercicioLista.add(exercicio);
+                                                System.out.println("- Exercício adicionado com sucesso na ficha de treino do aluno.");
+                                                break;
+                                            }
+                                            case 2: {
+                                                if(exercicioLista.isEmpty()) {
+                                                    System.out.println("- Você conclui a montagem sem adicionar nenhum exercício, montagem cancelada.");
+                                                    break;
+                                                }
+                                                montagem = false;
+                                                continuar = false;
+                                                instrutor.montarTreino(aluno, objetivo, exercicioLista);
+                                                System.out.println("Montagem de treino concluída, segue abaixo a nova ficha de treino do aluno: ");
+                                                for(Exercicio e : exercicioLista) {
+                                                    System.out.println(e.toString());
+                                                }
+                                                break;
+                                            }
+                                            case 0: {
+                                                montagem = false;
+                                                continuar = false;
+                                                break;
+                                            }
+                                            default: {
+                                                System.out.println("Erro: opção inválida");
+                                                break;
+                                            }
+                                        }
+                                    } while(montagem);
+                                    break;
+                                }
+                                case 9: {
+                                    break;
+                                }
+                                case 0: {
+                                    System.out.println("- O Instrutor " + instrutor.getNome() + ", cancelou a montagem de treino do aluno " + aluno.getNome());
+                                    continuar = false;
+                                    break;
+                                }
+                                default: {
+                                    System.out.println("Erro: opção inválida");
+                                    break;
+                                }
+                            }
+                        } catch (InstrutorNaoEncontradoException | AlunoNaoEncontradoException e) {
+                            continuar = false;
+                            System.out.println(e.getMessage());
+                        }
+                    } while(continuar);
                     break;
                 }
             }
