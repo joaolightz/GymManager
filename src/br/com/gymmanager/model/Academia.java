@@ -110,7 +110,6 @@ public class Academia {
         instrutor.removerPessoa(instrutor);
         listaInstrutores.remove(instrutor);
         mapaInstrutores.remove(instrutor.getCpf());
-        System.out.println("Instrutor " + instrutor.getNome() + " removido.");
     }
 
     public String listarInadimplentes() throws SemInadimplentesException {

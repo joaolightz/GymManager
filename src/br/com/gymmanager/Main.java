@@ -299,6 +299,25 @@ public class Main {
                     break;
                 }
                 case 3: {
+                    System.out.println("Digite o CPF do Instrutor: ");
+                    String cpf = scanner.nextLine();
+                    try {
+                        int opcao;
+                        Instrutor instrutor = academia.buscarInstrutor(cpf);
+                        System.out.println("- Você está prestes a remover o Instrutor " +
+                                instrutor.getNome() + " do sistema, confirme: ");
+                        System.out.println("1. Confirmar");
+                        System.out.println("0. Cancelar");
+                        opcao = lerInt(scanner);
+                        if(opcao == 1) {
+                            academia.removerInstrutor(instrutor);
+                            System.out.println("Instrutor " + instrutor.getNome() + " removido do sistema.");
+                        } else if(opcao == 0) {
+                            break;
+                        }
+                    } catch (InstrutorNaoEncontradoException e) {
+                        System.out.println(e.getMessage());
+                    }
                     break;
                 }
                 case 4: {
