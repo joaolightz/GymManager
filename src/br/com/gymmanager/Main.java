@@ -6,7 +6,6 @@ import br.com.gymmanager.model.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
-import java.util.function.BooleanSupplier;
 
 public class Main {
     public static void main(String[] args) {
@@ -501,6 +500,10 @@ public class Main {
                     break;
                 }
                 case 0: {
+                    break;
+                }
+                default: {
+                    System.out.println("Erro: opção inválida");
                     break;
                 }
             }
