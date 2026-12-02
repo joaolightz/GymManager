@@ -19,12 +19,12 @@ public class Aluno extends Pessoa {
         return this.plano.calculaValor();
     }
 
-    public void fazerCheckin(Academia p) throws PagamentoAtrasadoException {
+    public void fazerCheckin(Academia p) throws PagamentoAtrasadoException, AlunoJaExistenteException {
         if(plano.estaEmDia()) {
             try {
                 p.checkIn(this);
             } catch (AlunoJaExistenteException e) {
-                System.out.println(e.getMessage());
+                throw new AlunoJaExistenteException();
             }
         } else {
             throw new PagamentoAtrasadoException();
@@ -35,7 +35,7 @@ public class Aluno extends Pessoa {
         try {
             p.checkOut(this);
         } catch (AlunoNaoEncontradoException e) {
-            System.out.println(e.getMessage());
+            throw new AlunoNaoEncontradoException();
         }
     }
 
