@@ -85,13 +85,13 @@ public class Academia {
         return copia;
     }
 
-    public void checkIn(Aluno aluno) throws AlunoJaExistenteException {
-        if(checkList.contains(aluno)) throw new AlunoJaExistenteException();
+    public void checkIn(Aluno aluno) throws CheckInJaRealizadoException {
+        if(checkList.contains(aluno)) throw new CheckInJaRealizadoException();
         checkList.add(aluno);
     }
 
-    public void checkOut(Aluno aluno) throws AlunoNaoEncontradoException {
-        if(!checkList.contains(aluno)) throw new AlunoNaoEncontradoException();
+    public void checkOut(Aluno aluno) throws AlunoNaoPresenteException {
+        if(!checkList.contains(aluno)) throw new AlunoNaoPresenteException();
         checkList.remove(aluno);
     }
 

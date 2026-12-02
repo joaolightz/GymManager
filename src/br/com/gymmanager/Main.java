@@ -478,7 +478,7 @@ public class Main {
                         Aluno aluno = academia.buscarAluno(cpf);
                         aluno.fazerCheckin(academia);
                         System.out.println("- " + aluno.getNome() + " check-in sucedido.");
-                    } catch (AlunoJaExistenteException | AlunoNaoEncontradoException | PagamentoAtrasadoException e) {
+                    } catch (CheckInJaRealizadoException | AlunoNaoEncontradoException | PagamentoAtrasadoException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
@@ -490,7 +490,7 @@ public class Main {
                         Aluno aluno = academia.buscarAluno(cpf);
                         aluno.fazerCheckout(academia);
                         System.out.println("- " + aluno.getNome() + " check-out sucedido.");
-                    } catch (AlunoNaoEncontradoException e) {
+                    } catch (AlunoNaoEncontradoException | AlunoNaoPresenteException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
