@@ -21,11 +21,7 @@ public class Aluno extends Pessoa {
     public void fazerCheckin(Academia p) throws PagamentoAtrasadoException, CheckInJaRealizadoException {
         if(this.plano != null) {
             if(plano.estaEmDia()) {
-                try {
-                    p.checkIn(this);
-                } catch (CheckInJaRealizadoException e) {
-                    throw new CheckInJaRealizadoException();
-                }
+                p.checkIn(this);
             } else {
                 throw new PagamentoAtrasadoException();
             }
@@ -33,11 +29,7 @@ public class Aluno extends Pessoa {
     }
 
     public void fazerCheckout(Academia p) throws AlunoNaoPresenteException {
-        try {
-            p.checkOut(this);
-        } catch (AlunoNaoPresenteException e) {
-            throw new AlunoNaoPresenteException();
-        }
+        p.checkOut(this);
     }
 
     public int getMatricula() {
