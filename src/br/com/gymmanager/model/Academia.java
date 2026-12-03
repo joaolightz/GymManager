@@ -107,13 +107,6 @@ public class Academia {
         return sb.toString();
     }
 
-    public boolean existeInadimplentes() throws SemInadimplentesException  {
-        if(!listaInadimplentes.isEmpty()) return false;
-        else {
-            throw new SemInadimplentesException();
-        }
-    }
-
     public void removerAluno(Aluno aluno) {
         listaAlunos.remove(aluno);
         mapaAlunos.remove(aluno.getCpf());
@@ -147,7 +140,8 @@ public class Academia {
         return sb.toString();
     }
 
-    public void removerInadimplentes() {
+    public void removerInadimplentes() throws SemInadimplentesException {
+        if(listaInadimplentes.isEmpty()) throw new SemInadimplentesException();
         Iterator<Aluno> iterator = listaInadimplentes.iterator();
         while(iterator.hasNext()) {
             Aluno a = iterator.next();
