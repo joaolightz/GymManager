@@ -19,15 +19,17 @@ public class Aluno extends Pessoa {
     }
 
     public void fazerCheckin(Academia p) throws PagamentoAtrasadoException, CheckInJaRealizadoException {
-        if(plano.estaEmDia()) {
-            try {
-                p.checkIn(this);
-            } catch (CheckInJaRealizadoException e) {
-                throw new CheckInJaRealizadoException();
+        if(this.plano != null) {
+            if(plano.estaEmDia()) {
+                try {
+                    p.checkIn(this);
+                } catch (CheckInJaRealizadoException e) {
+                    throw new CheckInJaRealizadoException();
+                }
+            } else {
+                throw new PagamentoAtrasadoException();
             }
-        } else {
-            throw new PagamentoAtrasadoException();
-        }
+        } else throw new PlanoInvalidoException();
     }
 
     public void fazerCheckout(Academia p) throws AlunoNaoPresenteException {
