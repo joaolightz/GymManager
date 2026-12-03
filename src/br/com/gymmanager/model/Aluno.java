@@ -14,6 +14,7 @@ public class Aluno extends Pessoa {
     }
 
     public double calcularMensalidade() {
+        if(this.plano == null) throw new PlanoInvalidoException();
         return this.plano.calculaValor();
     }
 
@@ -55,7 +56,11 @@ public class Aluno extends Pessoa {
 
     @Override
     public String toString() {
-        String message = "| Aluno: " + getNome() + " (" + getMatricula() + ") | Plano: " + plano.getNome() + " (Dias restantes: " + plano.getDuracao() + ") | Mensalidade: " + calcularMensalidade() + " |\n";
+        String message = "| Aluno: " + getNome() + " (" + getMatricula() + ")";
+        if(this.plano != null) {
+            message += "| Plano: " + plano.getNome() + " (Dias restantes: " + plano.getDuracao() + ") | Mensalidade: " + calcularMensalidade();
+        }
+        message += " |\n";
         if(this.treino != null) {
             message += "Treino: " + treino.getObjetivo() + "\n";
             message += treino.getExercicios();

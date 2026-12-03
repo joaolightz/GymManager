@@ -33,7 +33,7 @@ public class Academia {
         if(listaAlunos.contains(a)) {
             throw new AlunoJaExistenteException();
         }
-        if(p == null) throw new PlanoInvalidoException("Plano inválido na matrícula");
+        if(p == null) throw new PlanoInvalidoException();
         listaAlunos.add(a);
         mapaAlunos.put(a.getCpf(), a);
         a.setPlano(p);
