@@ -7,7 +7,7 @@ public class PlanoTrimestral extends Plano {
 
     @Override
     public double calculaValor() {
-        return this.valorBase * 2.5;
+        return (this.valorBase * 2.5) / 3;
     }
 
     @Override

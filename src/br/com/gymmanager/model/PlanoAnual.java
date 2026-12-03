@@ -7,7 +7,7 @@ public class PlanoAnual extends Plano {
 
     @Override
     public double calculaValor() {
-        return this.valorBase * 9.5;
+        return (this.valorBase * 9.5) / 12;
     }
 
     @Override
