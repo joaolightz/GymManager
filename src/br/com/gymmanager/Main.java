@@ -224,6 +224,9 @@ public class Main {
                                                 aluno.setPlano(new PlanoAnual());
                                                 break;
                                             }
+                                            case 0: {
+                                                break;
+                                            }
                                             default: {
                                                 System.out.println("- Plano inválido, selecione um plano correto.");
                                                 break;
