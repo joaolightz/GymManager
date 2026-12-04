@@ -46,6 +46,10 @@ public class Main {
                     menuInadimplentes(academia, scanner);
                     break;
                 }
+                case 0: {
+                    scanner.close();
+                    break;
+                }
                 default: {
                     System.out.println("Erro: opção inválida");
                     break;
