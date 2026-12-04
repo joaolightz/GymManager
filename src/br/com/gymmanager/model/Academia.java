@@ -140,15 +140,17 @@ public class Academia {
         return sb.toString();
     }
 
-    public void removerInadimplentes() throws SemInadimplentesException {
+    public String removerInadimplentes() throws SemInadimplentesException {
         if(listaInadimplentes.isEmpty()) throw new SemInadimplentesException();
+        StringBuilder sb = new StringBuilder();
         Iterator<Aluno> iterator = listaInadimplentes.iterator();
         while(iterator.hasNext()) {
             Aluno a = iterator.next();
-            System.out.println("Inadimplente: " + a.getNome() + " (" + a.getPlano().getNome() + ") removido.");
+            sb.append("\n").append("Inadimplente: ").append(a.getNome()).append(" (").append(a.getPlano()).append(a.getNome()).append(") removido.");
             iterator.remove();
             this.removerAluno(a);
         }
+        return sb.toString();
     }
 
     public String toString(List<Aluno> ordenacao) {
