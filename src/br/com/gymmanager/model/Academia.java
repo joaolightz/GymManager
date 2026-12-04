@@ -116,6 +116,7 @@ public class Academia {
 
     public void adicionarInadimplente(Aluno aluno) {
         listaInadimplentes.add(aluno);
+        checkList.remove(aluno);
     }
 
     public void removerInstrutor(Instrutor instrutor) throws InstrutorNaoEncontradoException {
