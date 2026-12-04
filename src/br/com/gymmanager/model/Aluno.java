@@ -52,7 +52,7 @@ public class Aluno extends Pessoa {
     public String toString() {
         String message = "| Aluno: " + getNome() + " (" + getMatricula() + ") ";
         if(this.plano != null) {
-            message += "| Plano: " + plano.getNome() + " (Dias restantes: " + plano.getDuracao() + ") | Mensalidade: " + calcularMensalidade();
+            message += "| Plano: " + plano.getNome() + " (Dias restantes: " + plano.getDuracao() + ") | Mensalidade: " + String.format("%.2f", calcularMensalidade());
         }
         message += " |\n";
         if(this.treino != null) {
