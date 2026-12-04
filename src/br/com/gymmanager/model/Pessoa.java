@@ -38,10 +38,10 @@ public class Pessoa {
         return cpf;
     }
 
-    public void removerPessoa(Pessoa pessoa) {
-        mapaPessoasPorCpf.remove(pessoa.getCpf());
-        mapaPessoasPorNome.remove(pessoa.getNome());
-        listaPessoas.remove(pessoa);
+    public void removerPessoa() {
+        mapaPessoasPorCpf.remove(this.getCpf());
+        mapaPessoasPorNome.remove(this.getNome());
+        listaPessoas.remove(this);
     }
 
     @Override

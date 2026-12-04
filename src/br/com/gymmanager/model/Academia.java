@@ -111,7 +111,7 @@ public class Academia {
         listaAlunos.remove(aluno);
         mapaAlunos.remove(aluno.getCpf());
         checkList.remove(aluno);
-        aluno.removerPessoa(aluno);
+        aluno.removerPessoa();
     }
 
     public void adicionarInadimplente(Aluno aluno) {
@@ -122,7 +122,7 @@ public class Academia {
         if(!listaInstrutores.contains(instrutor)) {
             throw new InstrutorNaoEncontradoException();
         }
-        instrutor.removerPessoa(instrutor);
+        instrutor.removerPessoa();
         listaInstrutores.remove(instrutor);
         mapaInstrutores.remove(instrutor.getCpf());
     }
