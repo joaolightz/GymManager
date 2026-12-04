@@ -536,7 +536,6 @@ public class Main {
                 case 2: {
                     try {
                         System.out.println(academia.removerInadimplentes());
-                        System.out.println("Todos os alunos inadimplentes foram removidos do sistema da academia.");
                     } catch (SemInadimplentesException e) {
                         System.out.println(e.getMessage());
                     }

@@ -146,7 +146,7 @@ public class Academia {
         Iterator<Aluno> iterator = listaInadimplentes.iterator();
         while(iterator.hasNext()) {
             Aluno a = iterator.next();
-            sb.append("\n").append("Inadimplente: ").append(a.getNome()).append(" (").append(a.getPlano()).append(a.getNome()).append(") removido.");
+            sb.append("\n").append("Inadimplente: ").append(a.getNome()).append(" (").append(a.getPlano().getNome()).append(") removido.");
             iterator.remove();
             this.removerAluno(a);
         }
