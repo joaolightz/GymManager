@@ -321,7 +321,7 @@ public class Main {
                                     academia.cadastrarInstrutor(instrutor);
                                     System.out.println("Instrutor " + nome + " registrado no sistema.");
                                     cadastrado = true;
-                                } catch (CpfExistenteException | InstrutorJaExistente e) {
+                                } catch (CpfExistenteException | InstrutorJaExistenteException e) {
                                     System.out.println(e.getMessage());
                                 }
                                 break;

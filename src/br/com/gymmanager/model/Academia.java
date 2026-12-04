@@ -17,9 +17,9 @@ public class Academia {
         this.nome = nome;
     }
 
-    public void cadastrarInstrutor(Instrutor i) throws InstrutorJaExistente {
+    public void cadastrarInstrutor(Instrutor i) throws InstrutorJaExistenteException {
         if(listaInstrutores.contains(i)) {
-            throw new InstrutorJaExistente();
+            throw new InstrutorJaExistenteException();
         }
         listaInstrutores.add(i);
         mapaInstrutores.put(i.getCpf(), i);

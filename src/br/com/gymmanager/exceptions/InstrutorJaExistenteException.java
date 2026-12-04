@@ -1,7 +1,7 @@
 package br.com.gymmanager.exceptions;
 
-public class InstrutorJaExistente extends Exception {
-    public InstrutorJaExistente() {
+public class InstrutorJaExistenteException extends Exception {
+    public InstrutorJaExistenteException() {
         super("O instrutor já está cadastrado na academia.");
     }
 }
