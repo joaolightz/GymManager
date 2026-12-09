@@ -20,4 +20,11 @@ public class Instrutor extends Pessoa {
     public String getEspecialidade() {
         return especialidade;
     }
+
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        sb.append("Instrutor: ").append(getNome()).append(" | Especialidade: ").append(getEspecialidade());
+        return sb.toString();
+    }
 }
