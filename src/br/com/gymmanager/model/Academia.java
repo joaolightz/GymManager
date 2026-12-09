@@ -10,7 +10,6 @@ public class Academia {
     private final Set<Aluno> listaAlunos = new LinkedHashSet<>();
     private final Map<String, Instrutor> mapaInstrutores = new HashMap<>();
     private final Set<Instrutor> listaInstrutores = new LinkedHashSet<>();
-    private final List<Aluno> listaInadimplentes = new ArrayList<>();
     private final Set<Aluno> checkList = new LinkedHashSet<>();
 
     public Academia(String nome) {
@@ -114,8 +113,7 @@ public class Academia {
         aluno.removerPessoa();
     }
 
-    public void adicionarInadimplente(Aluno aluno) {
-        listaInadimplentes.add(aluno);
+    public void removerCheckin(Aluno aluno) {
         checkList.remove(aluno);
     }
 
@@ -129,27 +127,38 @@ public class Academia {
     }
 
     public String listarInadimplentes() throws SemInadimplentesException {
-        if(listaInadimplentes.isEmpty()) {
-            throw new SemInadimplentesException();
+        List<Aluno> inadimplentes = new ArrayList<>();
+        for(Aluno a : listaAlunos) {
+            if(!a.getPlano().estaEmDia()) inadimplentes.add(a);
         }
+        if(inadimplentes.isEmpty()) throw new SemInadimplentesException();
+
         StringBuilder sb = new StringBuilder();
         sb.append("Lista de Inadimplentes:");
-        for(Aluno a : listaInadimplentes) {
+        for(Aluno a : inadimplentes) {
             sb.append("\n| Inadimplente: ").append(a.getNome());
         }
-        sb.append("\nTotal de Inadimplentes: ").append(listaInadimplentes.size());
+        sb.append("\nTotal de Inadimplentes: ").append(inadimplentes.size());
         return sb.toString();
     }
 
     public String removerInadimplentes() throws SemInadimplentesException {
-        if(listaInadimplentes.isEmpty()) throw new SemInadimplentesException();
+        boolean achou = false;
+        for(Aluno a : listaAlunos) {
+            if(a.getPlano().estaEmDia()) continue;
+            achou = true;
+            break;
+        }
+        if(!achou) throw new SemInadimplentesException();
         StringBuilder sb = new StringBuilder();
-        Iterator<Aluno> iterator = listaInadimplentes.iterator();
+        Iterator<Aluno> iterator = listaAlunos.iterator();
         while(iterator.hasNext()) {
             Aluno a = iterator.next();
-            sb.append("\n").append("Inadimplente: ").append(a.getNome()).append(" (").append(a.getPlano().getNome()).append(") removido.");
-            iterator.remove();
-            this.removerAluno(a);
+            if(!a.getPlano().estaEmDia()) {
+                sb.append("\n").append("Inadimplente: ").append(a.getNome()).append(" (").append(a.getPlano().getNome()).append(") removido.");
+                iterator.remove();
+                this.removerAluno(a);
+            }
         }
         return sb.toString();
     }
@@ -159,7 +168,8 @@ public class Academia {
         sb.append("Lista de Alunos: \n");
         for(Aluno a : ordenacao) {
             sb.append("| Aluno: ").append(a.getNome()).append(" (").append(a.getMatricula()).append(") ");
-            sb.append("| Mensalidade: ").append(a.calcularMensalidade()).append(" | Plano: ").append(a.getPlano().getNome()).append(" (Duração: ").append(a.getPlano().getDuracao()).append(")");
+            sb.append("| Mensalidade: ").append(a.calcularMensalidade()).append(" | Plano: ").append(a.getPlano().getNome())
+                    .append(" (Data de Vencimento: ").append(a.getPlano().getDataVencimento().toString()).append(")");
             sb.append(" |\n");
         }
         sb.append("\nLista de Instrutores: \n");
@@ -170,9 +180,5 @@ public class Academia {
             sb.append(" |\n");
         }
         return sb.toString();
-    }
-
-    public void removerInadimplente(Aluno aluno) {
-        listaInadimplentes.remove(aluno);
     }
 }

@@ -2,43 +2,48 @@ package br.com.gymmanager.model;
 
 import br.com.gymmanager.interfaces.Pagavel;
 
+import java.time.LocalDate;
+
 public abstract class Plano implements Pagavel {
     private String nome;
-    private int duracao;
+    private LocalDate vencimentoData;
     protected double valorBase = 149.90;
 
     Plano(String nomePlano, int duracao)
     {
         this.nome = nomePlano;
-        this.duracao = duracao;
+        vencimentoData = hoje().plusDays(duracao);
     }
 
     public String getNome() {
         return nome;
     }
 
-    public int getDuracao() {
-        return duracao;
+    public LocalDate getDataVencimento() {
+        return vencimentoData;
     }
 
     @Override
     public boolean estaEmDia() {
-        if(duracao > 0) return true;
-        return false;
-    }
-
-    public void vencerPlano() { // Ilustrar sistema de inadimplentes (remover depois)
-        this.cancelarPlano();
-        this.duracao = 0;
+        if(vencimentoData.isBefore(hoje()) || vencimentoData.isEqual(hoje())) {
+            return false;
+        }
+        return true;
     }
 
     protected void setDuracao(int duracao) {
-        this.duracao += duracao;
+        if(!estaEmDia()) vencimentoData = hoje().plusDays(duracao);
+        else vencimentoData = vencimentoData.plusDays(duracao);
+    }
+
+    private LocalDate hoje() {
+        return LocalDate.now();
     }
 
     @Override
     public void cancelarPlano() {
         nome = "Sem Plano";
         valorBase = 0;
+        vencimentoData = hoje();
     }
 }

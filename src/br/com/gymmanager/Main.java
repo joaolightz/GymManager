@@ -148,7 +148,7 @@ public class Main {
                         Aluno aluno = academia.buscarAluno(cpf);
                         System.out.println("[Aluno Encontrado]: " + aluno.getNome() +
                                 " (Matrícula: " + aluno.getMatricula() + " | " + aluno.getPlano().getNome() +
-                                " - Duração: " + aluno.getPlano().getDuracao() + " dias) | CPF: " + aluno.getCpf());
+                                " - Data de Vencimento: " + aluno.getPlano().getDataVencimento().toString() + ") | CPF: " + aluno.getCpf());
                     } catch (AlunoNaoEncontradoException e) {
                         System.out.println(e.getMessage());
                     }
@@ -214,7 +214,7 @@ public class Main {
                         do {
                             System.out.println("Aluno: " + aluno.getNome() +
                                     " | Modalidade: " + aluno.getPlano().getNome() +
-                                    " | Duração: " + aluno.getPlano().getDuracao() + " dias");
+                                    " | Data de Vencimento: " + aluno.getPlano().getDataVencimento().toString());
                             System.out.println("Confirme a renovação da mensalidade do aluno, os dias restantes do plano serão somados à renovação.");
                             System.out.println("1. Renovar");
                             System.out.println("0. Cancelar");
@@ -255,9 +255,8 @@ public class Main {
                                     aluno.getPlano().renovarAssinatura();
                                 }
                                 if(novoPlano != 0) {
-                                    academia.removerInadimplente(aluno);
                                     System.out.println(aluno.getPlano().getNome() + " de " + aluno.getNome() + " renovado com sucesso. " +
-                                            "(Nova Duração: " + aluno.getPlano().getDuracao() + " dias).");
+                                            "(Nova Data de Vencimento: " + aluno.getPlano().getDataVencimento().toString() + ").");
                                 }
                                 break;
                             }
@@ -284,8 +283,8 @@ public class Main {
                             System.out.println("0. Cancelar");
                             opcao = lerInt(scanner);
                             if(opcao == 1) {
-                                academia.adicionarInadimplente(aluno);
-                                aluno.getPlano().vencerPlano(); // Remover depois
+                                academia.removerCheckin(aluno);
+                                aluno.getPlano().cancelarPlano();
                                 System.out.println("Plano de " + aluno.getNome() + " cancelado.");
                                 break;
                             }
