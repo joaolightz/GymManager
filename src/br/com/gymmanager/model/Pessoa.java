@@ -7,7 +7,6 @@ import java.util.*;
 public class Pessoa {
     private String nome;
     private final String cpf;
-    private final static Map<String, Pessoa> mapaPessoasPorNome = new HashMap<>();
     private final static Map<String, Pessoa> mapaPessoasPorCpf = new HashMap<>();
     private final static Set<Pessoa> listaPessoas = new LinkedHashSet<>();
 
@@ -18,12 +17,7 @@ public class Pessoa {
         this.nome = nome;
         this.cpf = cpf;
         listaPessoas.add(this);
-        mapaPessoasPorNome.put(nome, this);
         mapaPessoasPorCpf.put(cpf, this);
-    }
-
-    public Pessoa buscarPessoa(String name) {
-        return mapaPessoasPorNome.get(name);
     }
 
     public void setNome(String nome) {
@@ -40,7 +34,6 @@ public class Pessoa {
 
     public void removerPessoa() {
         mapaPessoasPorCpf.remove(this.getCpf());
-        mapaPessoasPorNome.remove(this.getNome());
         listaPessoas.remove(this);
     }
 
