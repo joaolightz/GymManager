@@ -75,49 +75,63 @@ public class Main {
                 case 1: {
                     String nome, cpf;
                     int plano;
-                    boolean matriculado = false, cancelado = false;
                     Plano instancePlano = null;
+                    boolean corrigir = false;
+                    boolean naoMatriculou = false;
+                    boolean cancelouMatricula = false;
                     do {
                         System.out.println("Digite o nome do aluno: ");
                         nome = scanner.nextLine();
                         System.out.println("Digite o CPF do aluno: ");
                         cpf = scanner.nextLine();
-                        System.out.println("Informe o plano do aluno:");
-                        System.out.println("1. Mensal");
-                        System.out.println("2. Trimestral");
-                        System.out.println("3. Anual");
-                        System.out.println("0. Corrigir nome/CPF");
-                        System.out.println("9. Cancelar cadastro");
-                        plano = lerInt(scanner);
-                        switch(plano) {
-                            case 0: {
-                                break;
+                        do {
+                            System.out.println("Informe o plano do aluno:");
+                            System.out.println("1. Mensal");
+                            System.out.println("2. Trimestral");
+                            System.out.println("3. Anual");
+                            System.out.println("0. Corrigir nome/CPF");
+                            System.out.println("9. Cancelar cadastro");
+                            plano = lerInt(scanner);
+                            switch (plano) {
+                                case 0: {
+                                    corrigir = true;
+                                    naoMatriculou = false;
+                                    break;
+                                }
+                                case 1: {
+                                    instancePlano = new PlanoMensal();
+                                    corrigir = false;
+                                    naoMatriculou = false;
+                                    break;
+                                }
+                                case 2: {
+                                    instancePlano = new PlanoTrimestral();
+                                    corrigir = false;
+                                    naoMatriculou = false;
+                                    break;
+                                }
+                                case 3: {
+                                    instancePlano = new PlanoAnual();
+                                    corrigir = false;
+                                    naoMatriculou = false;
+                                    break;
+                                }
+                                case 9: {
+                                    corrigir = false;
+                                    naoMatriculou = false;
+                                    cancelouMatricula = true;
+                                    break;
+                                }
+                                default: {
+                                    System.out.println("Erro: Opção inválida.");
+                                    corrigir = true;
+                                    naoMatriculou = true;
+                                    break;
+                                }
                             }
-                            case 1: {
-                                instancePlano = new PlanoMensal();
-                                matriculado = true;
-                                break;
-                            }
-                            case 2: {
-                                instancePlano = new PlanoTrimestral();
-                                matriculado = true;
-                                break;
-                            }
-                            case 3: {
-                                instancePlano = new PlanoAnual();
-                                matriculado = true;
-                                break;
-                            }
-                            case 9: {
-                                cancelado = true;
-                                break;
-                            }
-                            default: {
-                                System.out.println("Erro: Opção inválida.");
-                            }
-                        }
-                    } while (!matriculado && !cancelado);
-                    if(cancelado) break;
+                        } while (naoMatriculou);
+                    } while (corrigir);
+                    if(cancelouMatricula) break;
                     try {
                         Aluno aluno = new Aluno(nome, cpf);
                         academia.matricular(aluno, instancePlano);
