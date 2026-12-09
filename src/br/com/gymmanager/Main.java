@@ -428,6 +428,8 @@ public class Main {
                                             case 2: {
                                                 if(exercicioLista.isEmpty()) {
                                                     System.out.println("- Você conclui a montagem sem adicionar nenhum exercício, montagem cancelada.");
+                                                    montagem = false;
+                                                    continuar = false;
                                                     break;
                                                 }
                                                 montagem = false;
