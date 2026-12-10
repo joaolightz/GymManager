@@ -70,7 +70,7 @@ public class Academia {
 
     public List<Aluno> alunosPorNome() {
         List<Aluno> copia = new ArrayList<>(listaAlunos);
-        copia.sort(Comparator.comparing(Aluno::getNome));
+        copia.sort(Comparator.comparing(Aluno::getNome, String.CASE_INSENSITIVE_ORDER));
         return copia;
     }
 
