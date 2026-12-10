@@ -265,7 +265,7 @@ public class Main {
                             switch (opcao) {
                                 case 1: {
                                     int novoPlano = -1;
-                                    if(aluno.getPlano().getNome().equals("Sem Plano")) {
+                                    if(aluno.getPlano() instanceof PlanoCancelado) {
                                         do {
                                             System.out.println("Informe o NOVO plano do aluno:");
                                             System.out.println("1. Mensal");
@@ -350,7 +350,7 @@ public class Main {
                             switch (opcao) {
                                 case 1: {
                                     academia.removerCheckin(aluno);
-                                    aluno.getPlano().cancelarPlano();
+                                    aluno.setPlano(new PlanoCancelado());
                                     System.out.println("Plano de " + aluno.getNome() + " cancelado.");
                                     prosseguir = true;
                                     break;

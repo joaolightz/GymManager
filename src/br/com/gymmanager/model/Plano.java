@@ -25,10 +25,7 @@ public abstract class Plano implements Pagavel {
 
     @Override
     public boolean estaEmDia() {
-        if(vencimentoData.isBefore(hoje()) || vencimentoData.isEqual(hoje())) {
-            return false;
-        }
-        return true;
+        return !vencimentoData.isBefore(hoje());
     }
 
     protected void setDuracao(int duracao) {
@@ -40,10 +37,4 @@ public abstract class Plano implements Pagavel {
         return LocalDate.now();
     }
 
-    @Override
-    public void cancelarPlano() {
-        nome = "Sem Plano";
-        valorBase = 0;
-        vencimentoData = hoje();
-    }
 }
