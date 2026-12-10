@@ -21,6 +21,8 @@ public class Aluno extends Pessoa {
         if(this.plano != null) {
             if(plano.estaEmDia()) {
                 p.checkIn(this);
+            } else if (this.plano instanceof PlanoCancelado) {
+                throw new PlanoCanceladoException();
             } else {
                 throw new PagamentoAtrasadoException();
             }

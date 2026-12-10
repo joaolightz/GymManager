@@ -623,7 +623,7 @@ public class Main {
                         Aluno aluno = academia.buscarAluno(cpf);
                         aluno.fazerCheckin(academia);
                         System.out.println("- " + aluno.getNome() + " check-in sucedido.");
-                    } catch (CheckInJaRealizadoException | AlunoNaoEncontradoException | PagamentoAtrasadoException e) {
+                    } catch (CheckInJaRealizadoException | AlunoNaoEncontradoException | PlanoCanceladoException | PagamentoAtrasadoException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
