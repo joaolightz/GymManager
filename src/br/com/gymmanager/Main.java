@@ -11,6 +11,7 @@ public class Main {
     public static void main(String[] args) {
         iniciarPrograma();
     }
+
     public static void iniciarPrograma() {
         Scanner scanner = new Scanner(System.in);
         System.out.println("========== GymManager ==========");
@@ -19,6 +20,7 @@ public class Main {
         Academia academia = new Academia(nome);
         abrirMenu(academia, scanner);
     }
+
     public static void abrirMenu(Academia academia, Scanner scanner) {
         int i;
         do {
@@ -155,6 +157,10 @@ public class Main {
                     break;
                 }
                 case 3: {
+                    if(academia.getMatriculados() == 0) {
+                        System.out.println("Não há alunos matriculados na academia.");
+                        break;
+                    }
                     System.out.println("Escolha a ordem da lista:");
                     System.out.println("1. Alfabética");
                     System.out.println("2. Matrícula numerada");
@@ -566,6 +572,7 @@ public class Main {
             }
         } while (opcao != 0);
     }
+
     public static int lerInt(Scanner scanner) {
         int i;
         try {
