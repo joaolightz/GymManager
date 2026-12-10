@@ -87,11 +87,20 @@ public class Main {
                     boolean corrigir = false;
                     boolean naoMatriculou = false;
                     boolean cancelouMatricula = false;
+                    boolean cpfExiste = false;
+                    Aluno aluno = null;
                     do {
                         System.out.println("Digite o nome do aluno: ");
                         nome = scanner.nextLine();
                         System.out.println("Digite o CPF do aluno: ");
                         cpf = scanner.nextLine();
+                        try {
+                            aluno = new Aluno(nome, cpf);
+                        } catch (CpfExistenteException | IllegalArgumentException e) {
+                            System.out.println(e.getMessage());
+                            cpfExiste = true;
+                            break;
+                        }
                         do {
                             System.out.println("Informe o plano do aluno:");
                             System.out.println("1. Mensal");
@@ -146,11 +155,11 @@ public class Main {
                         } while (naoMatriculou);
                     } while (corrigir);
                     if(cancelouMatricula) break;
+                    if(cpfExiste) break;
                     try {
-                        Aluno aluno = new Aluno(nome, cpf);
                         academia.matricular(aluno, instancePlano);
                         System.out.println("Aluno " + nome + " registrado com sucesso.");
-                    } catch (AlunoJaExistenteException | CpfExistenteException | IllegalArgumentException | PlanoInvalidoException e) {
+                    } catch (AlunoJaExistenteException | PlanoInvalidoException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
