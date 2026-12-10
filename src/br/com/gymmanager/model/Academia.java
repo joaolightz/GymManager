@@ -146,7 +146,7 @@ public class Academia {
     public String listarInadimplentes() throws SemInadimplentesException {
         List<Aluno> inadimplentes = new ArrayList<>();
         for(Aluno a : listaAlunos) {
-            if(!a.getPlano().estaEmDia()) inadimplentes.add(a);
+            if(!a.getPlano().estaEmDia() && !(a.getPlano() instanceof PlanoCancelado)) inadimplentes.add(a);
         }
         if(inadimplentes.isEmpty()) throw new SemInadimplentesException();
 
@@ -162,7 +162,7 @@ public class Academia {
     public String removerInadimplentes() throws SemInadimplentesException {
         boolean achou = false;
         for(Aluno a : listaAlunos) {
-            if(a.getPlano().estaEmDia()) continue;
+            if(a.getPlano().estaEmDia() || a.getPlano() instanceof PlanoCancelado) continue;
             achou = true;
             break;
         }
@@ -171,7 +171,7 @@ public class Academia {
         Iterator<Aluno> iterator = listaAlunos.iterator();
         while(iterator.hasNext()) {
             Aluno a = iterator.next();
-            if(!a.getPlano().estaEmDia()) {
+            if(!a.getPlano().estaEmDia() && !(a.getPlano() instanceof PlanoCancelado)) {
                 sb.append("\n").append("Inadimplente: ").append(a.getNome()).append(" (").append(a.getPlano().getNome()).append(") removido.");
                 iterator.remove();
                 this.removerAluno(a);
