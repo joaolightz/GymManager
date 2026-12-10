@@ -185,7 +185,7 @@ public class Academia {
         sb.append("Lista de Alunos: \n");
         for(Aluno a : ordenacao) {
             sb.append("| Aluno: ").append(a.getNome()).append(" (").append(a.getMatricula()).append(") ");
-            sb.append("| Mensalidade: ").append(a.calcularMensalidade()).append(" | Plano: ").append(a.getPlano().getNome())
+            sb.append("| Mensalidade: ").append(String.format("%.2f", a.calcularMensalidade())).append(" | Plano: ").append(a.getPlano().getNome())
                     .append(" (Data de Vencimento: ").append(a.getPlano().getDataVencimento().toString()).append(")");
             sb.append(" |\n");
         }
