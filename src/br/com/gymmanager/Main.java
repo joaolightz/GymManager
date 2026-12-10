@@ -8,6 +8,8 @@ import java.util.List;
 import java.util.Scanner;
 
 public class Main {
+    static final int ENTRADA_INVALIDA = -5;
+
     public static void main(String[] args) {
         iniciarPrograma();
     }
@@ -52,8 +54,12 @@ public class Main {
                     scanner.close();
                     break;
                 }
+                case ENTRADA_INVALIDA: {
+                    System.out.println("Erro: utilize apenas números.");
+                    break;
+                }
                 default: {
-                    System.out.println("Erro: opção inválida");
+                    System.out.println("Erro: opção inválida.");
                     break;
                 }
             }
@@ -124,8 +130,14 @@ public class Main {
                                     cancelouMatricula = true;
                                     break;
                                 }
+                                case ENTRADA_INVALIDA: {
+                                    System.out.println("Erro: utilize apenas números.");
+                                    corrigir = true;
+                                    naoMatriculou = true;
+                                    break;
+                                }
                                 default: {
-                                    System.out.println("Erro: Opção inválida.");
+                                    System.out.println("Erro: opção inválida.");
                                     corrigir = true;
                                     naoMatriculou = true;
                                     break;
@@ -204,8 +216,12 @@ public class Main {
                             System.out.println(sb.toString().trim());
                             break;
                         }
+                        case ENTRADA_INVALIDA: {
+                            System.out.println("Erro: utilize apenas números.");
+                            break;
+                        }
                         default: {
-                            System.out.println("Erro: opção inválida");
+                            System.out.println("Erro: opção inválida.");
                             break;
                         }
                     }
@@ -215,59 +231,80 @@ public class Main {
                     int opcao;
                     System.out.println("Digite o CPF do aluno: ");
                     String cpf = scanner.nextLine();
+                    boolean prosseguir = false;
                     try {
                         Aluno aluno = academia.buscarAluno(cpf);
                         do {
-                            System.out.println("Aluno: " + aluno.getNome() +
-                                    " | Modalidade: " + aluno.getPlano().getNome() +
+                            System.out.println("Aluno: " + aluno.getNome() + " | Modalidade: " + aluno.getPlano().getNome() +
                                     " | Data de Vencimento: " + aluno.getPlano().getDataVencimento().toString());
                             System.out.println("Confirme a renovação da mensalidade do aluno, os dias restantes do plano serão somados à renovação.");
                             System.out.println("1. Renovar");
                             System.out.println("0. Cancelar");
                             opcao = lerInt(scanner);
-                            if(opcao == 1) {
-                                int novoPlano = -1;
-                                if(aluno.getPlano().getNome().equals("Sem Plano")) {
-                                    do {
-                                        System.out.println("Informe o NOVO plano do aluno:");
-                                        System.out.println("1. Mensal");
-                                        System.out.println("2. Trimestral");
-                                        System.out.println("3. Anual");
-                                        System.out.println("0. Cancelar");
-                                        novoPlano = lerInt(scanner);
-                                        switch(novoPlano) {
-                                            case 1: {
-                                                aluno.setPlano(new PlanoMensal());
-                                                break;
+                            switch (opcao) {
+                                case 1: {
+                                    int novoPlano = -1;
+                                    if(aluno.getPlano().getNome().equals("Sem Plano")) {
+                                        do {
+                                            System.out.println("Informe o NOVO plano do aluno:");
+                                            System.out.println("1. Mensal");
+                                            System.out.println("2. Trimestral");
+                                            System.out.println("3. Anual");
+                                            System.out.println("0. Cancelar");
+                                            novoPlano = lerInt(scanner);
+                                            switch(novoPlano) {
+                                                case 1: {
+                                                    aluno.setPlano(new PlanoMensal());
+                                                    break;
+                                                }
+                                                case 2: {
+                                                    aluno.setPlano(new PlanoTrimestral());
+                                                    break;
+                                                }
+                                                case 3: {
+                                                    aluno.setPlano(new PlanoAnual());
+                                                    break;
+                                                }
+                                                case 0: {
+                                                    prosseguir = true;
+                                                    break;
+                                                }
+                                                case ENTRADA_INVALIDA: {
+                                                    System.out.println("Erro: utilize apenas números.");
+                                                    novoPlano = -1;
+                                                    break;
+                                                }
+                                                default: {
+                                                    System.out.println("- Plano inválido, selecione um plano correto.");
+                                                    novoPlano = -1;
+                                                    break;
+                                                }
                                             }
-                                            case 2: {
-                                                aluno.setPlano(new PlanoTrimestral());
-                                                break;
-                                            }
-                                            case 3: {
-                                                aluno.setPlano(new PlanoAnual());
-                                                break;
-                                            }
-                                            case 0: {
-                                                break;
-                                            }
-                                            default: {
-                                                System.out.println("- Plano inválido, selecione um plano correto.");
-                                                break;
-                                            }
-                                        }
-                                    } while(novoPlano < 0 || novoPlano > 3);
-                                } else {
-                                    aluno.getPlano().renovarAssinatura();
+                                        } while(novoPlano < 0);
+                                    } else {
+                                        aluno.getPlano().renovarAssinatura();
+                                    }
+                                    if(novoPlano != 0) {
+                                        System.out.println(aluno.getPlano().getNome() + " de " + aluno.getNome() + " renovado com sucesso. " +
+                                                "(Nova Data de Vencimento: " + aluno.getPlano().getDataVencimento().toString() + ").");
+                                        prosseguir = true;
+                                    }
+                                    break;
                                 }
-                                if(novoPlano != 0) {
-                                    System.out.println(aluno.getPlano().getNome() + " de " + aluno.getNome() + " renovado com sucesso. " +
-                                            "(Nova Data de Vencimento: " + aluno.getPlano().getDataVencimento().toString() + ").");
+                                case 0: {
+                                    prosseguir = true;
+                                    break;
                                 }
-                                break;
+                                case ENTRADA_INVALIDA: {
+                                    System.out.println("Erro: utilize apenas números.");
+                                    break;
+                                }
+                                default: {
+                                    System.out.println("Erro: opção inválida.");
+                                    break;
+                                }
                             }
-                        } while (opcao != 0);
-                        break;
+                        } while(!prosseguir);
                     } catch (AlunoNaoEncontradoException e) {
                         System.out.println(e.getMessage());
                     }
@@ -275,6 +312,7 @@ public class Main {
                 }
                 case 5: {
                     int opcao;
+                    boolean prosseguir = false;
                     System.out.println("Digite o CPF do aluno: ");
                     String cpf = scanner.nextLine();
                     try {
@@ -288,16 +326,35 @@ public class Main {
                             System.out.println("1. Confirmar");
                             System.out.println("0. Cancelar");
                             opcao = lerInt(scanner);
-                            if(opcao == 1) {
-                                academia.removerCheckin(aluno);
-                                aluno.getPlano().cancelarPlano();
-                                System.out.println("Plano de " + aluno.getNome() + " cancelado.");
-                                break;
+                            switch (opcao) {
+                                case 1: {
+                                    academia.removerCheckin(aluno);
+                                    aluno.getPlano().cancelarPlano();
+                                    System.out.println("Plano de " + aluno.getNome() + " cancelado.");
+                                    prosseguir = true;
+                                    break;
+                                }
+                                case 0: {
+                                    prosseguir = true;
+                                    break;
+                                }
+                                case ENTRADA_INVALIDA: {
+                                    System.out.println("Erro: utilize apenas números.");
+                                    break;
+                                }
+                                default: {
+                                    System.out.println("Erro: opção inválida.");
+                                    break;
+                                }
                             }
-                        } while(opcao != 0);
+                        } while(!prosseguir);
                     } catch (AlunoNaoEncontradoException e) {
                         System.out.println(e.getMessage());
                     }
+                    break;
+                }
+                case ENTRADA_INVALIDA: {
+                    System.out.println("Erro: utilize apenas números.");
                     break;
                 }
                 default: {
@@ -350,6 +407,14 @@ public class Main {
                                 cadastrado = true;
                                 break;
                             }
+                            case ENTRADA_INVALIDA: {
+                                System.out.println("Erro: utilize apenas números.");
+                                break;
+                            }
+                            default: {
+                                System.out.println("Erro: opção inválida.");
+                                break;
+                            }
                         }
                     } while (!cadastrado);
                     break;
@@ -372,18 +437,37 @@ public class Main {
                     String cpf = scanner.nextLine();
                     try {
                         int opcao;
+                        boolean continuar;
                         Instrutor instrutor = academia.buscarInstrutor(cpf);
-                        System.out.println("- Você está prestes a remover o Instrutor " +
-                                instrutor.getNome() + " do sistema, confirme: ");
-                        System.out.println("1. Confirmar");
-                        System.out.println("0. Cancelar");
-                        opcao = lerInt(scanner);
-                        if(opcao == 1) {
-                            academia.removerInstrutor(instrutor);
-                            System.out.println("Instrutor " + instrutor.getNome() + " removido do sistema.");
-                        } else if(opcao == 0) {
-                            break;
-                        }
+                        do {
+                            System.out.println("- Você está prestes a remover o Instrutor " +
+                                    instrutor.getNome() + " do sistema, confirme: ");
+                            System.out.println("1. Confirmar");
+                            System.out.println("0. Cancelar");
+                            opcao = lerInt(scanner);
+                            switch (opcao) {
+                                case 1: {
+                                    academia.removerInstrutor(instrutor);
+                                    System.out.println("Instrutor " + instrutor.getNome() + " removido do sistema.");
+                                    continuar = true;
+                                    break;
+                                }
+                                case 0: {
+                                    continuar = true;
+                                    break;
+                                }
+                                case ENTRADA_INVALIDA: {
+                                    System.out.println("Erro: utilize apenas números.");
+                                    continuar = false;
+                                    break;
+                                }
+                                default: {
+                                    System.out.println("Erro: opção inválida.");
+                                    continuar = false;
+                                    break;
+                                }
+                            }
+                        } while(!continuar);
                     } catch (InstrutorNaoEncontradoException e) {
                         System.out.println(e.getMessage());
                     }
@@ -451,8 +535,12 @@ public class Main {
                                                 continuar = false;
                                                 break;
                                             }
+                                            case ENTRADA_INVALIDA: {
+                                                System.out.println("Erro: utilize apenas números.");
+                                                break;
+                                            }
                                             default: {
-                                                System.out.println("Erro: opção inválida");
+                                                System.out.println("Erro: opção inválida.");
                                                 break;
                                             }
                                         }
@@ -467,8 +555,12 @@ public class Main {
                                     continuar = false;
                                     break;
                                 }
+                                case ENTRADA_INVALIDA: {
+                                    System.out.println("Erro: utilize apenas números.");
+                                    break;
+                                }
                                 default: {
-                                    System.out.println("Erro: opção inválida");
+                                    System.out.println("Erro: opção inválida.");
                                     break;
                                 }
                             }
@@ -482,8 +574,12 @@ public class Main {
                 case 0: {
                     break;
                 }
+                case ENTRADA_INVALIDA: {
+                    System.out.println("Erro: utilize apenas números.");
+                    break;
+                }
                 default: {
-                    System.out.println("Erro: opção inválida");
+                    System.out.println("Erro: opção inválida.");
                     break;
                 }
             }
@@ -530,8 +626,12 @@ public class Main {
                 case 0: {
                     break;
                 }
+                case ENTRADA_INVALIDA: {
+                    System.out.println("Erro: utilize apenas números.");
+                    break;
+                }
                 default: {
-                    System.out.println("Erro: opção inválida");
+                    System.out.println("Erro: opção inválida.");
                     break;
                 }
             }
@@ -565,8 +665,12 @@ public class Main {
                 case 0: {
                     break;
                 }
+                case ENTRADA_INVALIDA: {
+                    System.out.println("Erro: utilize apenas números.");
+                    break;
+                }
                 default: {
-                    System.out.println("Erro: opção inválida");
+                    System.out.println("Erro: opção inválida.");
                     break;
                 }
             }
@@ -576,10 +680,9 @@ public class Main {
     public static int lerInt(Scanner scanner) {
         int i;
         try {
-            i = Integer.parseInt(scanner.nextLine());
+            i = Integer.parseInt(scanner.nextLine().trim());
         } catch (NumberFormatException e) {
-            System.out.println("Erro: digite apenas números!");
-            i = -1;
+            i = ENTRADA_INVALIDA;
         }
         return i;
     }
