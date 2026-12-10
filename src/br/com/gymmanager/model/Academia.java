@@ -126,8 +126,7 @@ public class Academia {
         return sb.toString();
     }
 
-    public void removerAluno(Aluno aluno) {
-        listaAlunos.remove(aluno);
+    private void removerAluno(Aluno aluno) {
         mapaAlunos.remove(aluno.getCpf());
         checkList.remove(aluno);
     }
