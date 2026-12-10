@@ -4,13 +4,12 @@ import br.com.gymmanager.exceptions.*;
 
 public class Aluno extends Pessoa {
     private static int proximaMatricula = 1;
-    private final int matricula;
+    private int matricula;
     private Plano plano;
     private Treino treino;
 
     public Aluno(String nome, String cpf) {
         super(nome, cpf);
-        this.matricula = proximaMatricula++;
     }
 
     public double calcularMensalidade() {
@@ -26,6 +25,10 @@ public class Aluno extends Pessoa {
                 throw new PagamentoAtrasadoException();
             }
         } else throw new PlanoInvalidoException();
+    }
+
+    public void efetuarMatricula() {
+        this.matricula = proximaMatricula++;
     }
 
     public void fazerCheckout(Academia p) throws AlunoNaoPresenteException {

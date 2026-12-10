@@ -1,14 +1,10 @@
 package br.com.gymmanager.model;
 
-import br.com.gymmanager.exceptions.CpfExistenteException;
-
 import java.util.*;
 
 public class Pessoa {
-    private String nome;
+    private final String nome;
     private final String cpf;
-    private final static Map<String, Pessoa> mapaPessoasPorCpf = new HashMap<>();
-    private final static Set<Pessoa> listaPessoas = new LinkedHashSet<>();
 
     public Pessoa(String nome, String cpf) {
         if(cpf == null) throw new IllegalArgumentException("CPF nulo informado.");
@@ -19,17 +15,8 @@ public class Pessoa {
         if(cpfLimpo.length() != 11) {
             throw new IllegalArgumentException("CPF inválido informado.");
         }
-        if(mapaPessoasPorCpf.containsKey(cpfLimpo)) {
-            throw new CpfExistenteException();
-        }
         this.nome = nome.trim();
         this.cpf = cpfLimpo;
-        listaPessoas.add(this);
-        mapaPessoasPorCpf.put(cpfLimpo, this);
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome.trim();
     }
 
     public String getNome() {
@@ -38,11 +25,6 @@ public class Pessoa {
 
     public String getCpf() {
         return cpf;
-    }
-
-    public void removerPessoa() {
-        mapaPessoasPorCpf.remove(this.getCpf());
-        listaPessoas.remove(this);
     }
 
     @Override
@@ -59,12 +41,6 @@ public class Pessoa {
 
     @Override
     public String toString() {
-        StringBuilder sb = new StringBuilder();
-        List<Pessoa> copia = new ArrayList<>(listaPessoas);
-        sb.append("| Lista de Pessoas: \n");
-        for(Pessoa p : copia) {
-            sb.append("- Nome: ").append(p.getNome()).append(" | CPF: ").append(p.getCpf()).append(" \n");
-        }
-        return sb.toString();
+        return "| Nome: " + this.nome + " | CPF: " + this.cpf;
     }
 }

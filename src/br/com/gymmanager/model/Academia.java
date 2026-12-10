@@ -17,6 +17,9 @@ public class Academia {
     }
 
     public void cadastrarInstrutor(Instrutor i) throws InstrutorJaExistenteException {
+        if(mapaAlunos.containsKey(i.getCpf())) {
+            throw new CpfExistenteException();
+        }
         if(listaInstrutores.contains(i)) {
             throw new InstrutorJaExistenteException();
         }
@@ -29,13 +32,22 @@ public class Academia {
     }
 
     public void matricular(Aluno a, Plano p) throws AlunoJaExistenteException {
-        if(listaAlunos.contains(a)) {
-            throw new AlunoJaExistenteException();
+        if(mapaInstrutores.containsKey(a.getCpf())) {
+            throw new CpfExistenteException();
         }
-        if(p == null) throw new PlanoInvalidoException();
-        listaAlunos.add(a);
-        mapaAlunos.put(a.getCpf(), a);
-        a.setPlano(p);
+        if(cpfLivre(a.getCpf())) {
+            if(p == null) throw new PlanoInvalidoException();
+            listaAlunos.add(a);
+
+            mapaAlunos.put(a.getCpf(), a);
+            a.setPlano(p);
+        } else {
+            if(mapaAlunos.containsKey(a.getCpf())) throw new AlunoJaExistenteException();
+        }
+    }
+
+    public boolean cpfLivre(String cpf) {
+        return !mapaInstrutores.containsKey(cpf) && !mapaAlunos.containsKey(cpf);
     }
 
     public Aluno buscarAluno(String cpf) throws AlunoNaoEncontradoException {
@@ -118,7 +130,6 @@ public class Academia {
         listaAlunos.remove(aluno);
         mapaAlunos.remove(aluno.getCpf());
         checkList.remove(aluno);
-        aluno.removerPessoa();
     }
 
     public void removerCheckin(Aluno aluno) {
@@ -129,7 +140,6 @@ public class Academia {
         if(!listaInstrutores.contains(instrutor)) {
             throw new InstrutorNaoEncontradoException();
         }
-        instrutor.removerPessoa();
         listaInstrutores.remove(instrutor);
         mapaInstrutores.remove(instrutor.getCpf());
     }

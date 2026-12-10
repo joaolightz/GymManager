@@ -95,8 +95,19 @@ public class Main {
                         System.out.println("Digite o CPF do aluno: ");
                         cpf = scanner.nextLine();
                         try {
-                            aluno = new Aluno(nome, cpf);
-                        } catch (CpfExistenteException | IllegalArgumentException e) {
+                            String cpfLimpo = cpf.replaceAll("\\D", "");
+                            if(academia.cpfLivre(cpfLimpo)) {
+                                try {
+                                    aluno = new Aluno(nome, cpfLimpo);
+                                } catch (IllegalArgumentException e) {
+                                    System.out.println(e.getMessage());
+                                    cpfExiste = true;
+                                    break;
+                                }
+                            } else {
+                                throw new CpfExistenteException();
+                            }
+                        } catch (CpfExistenteException e) {
                             System.out.println(e.getMessage());
                             cpfExiste = true;
                             break;
@@ -158,6 +169,7 @@ public class Main {
                     if(cpfExiste) break;
                     try {
                         academia.matricular(aluno, instancePlano);
+                        aluno.efetuarMatricula();
                         System.out.println("Aluno " + nome + " registrado com sucesso.");
                     } catch (AlunoJaExistenteException | PlanoInvalidoException e) {
                         System.out.println(e.getMessage());
