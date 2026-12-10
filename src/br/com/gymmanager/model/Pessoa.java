@@ -11,17 +11,25 @@ public class Pessoa {
     private final static Set<Pessoa> listaPessoas = new LinkedHashSet<>();
 
     public Pessoa(String nome, String cpf) {
-        if(mapaPessoasPorCpf.containsKey(cpf)) {
+        if(cpf == null) throw new IllegalArgumentException("CPF nulo informado.");
+        String cpfLimpo = cpf.replaceAll("\\D", "");
+        if(nome == null || cpfLimpo.isEmpty() || nome.isBlank()) {
+            throw new IllegalArgumentException("Nome/CPF nulo ou vazio informado");
+        }
+        if(cpfLimpo.length() != 11) {
+            throw new IllegalArgumentException("CPF inválido informado.");
+        }
+        if(mapaPessoasPorCpf.containsKey(cpfLimpo)) {
             throw new CpfExistenteException();
         }
-        this.nome = nome;
-        this.cpf = cpf;
+        this.nome = nome.trim();
+        this.cpf = cpfLimpo;
         listaPessoas.add(this);
-        mapaPessoasPorCpf.put(cpf, this);
+        mapaPessoasPorCpf.put(cpfLimpo, this);
     }
 
     public void setNome(String nome) {
-        this.nome = nome;
+        this.nome = nome.trim();
     }
 
     public String getNome() {

@@ -39,7 +39,11 @@ public class Academia {
     }
 
     public Aluno buscarAluno(String cpf) throws AlunoNaoEncontradoException {
-        Aluno alunoBusca = mapaAlunos.get(cpf);
+        String cpfLimpo;
+        if(cpf != null) {
+            cpfLimpo = cpf.replaceAll("\\D", "");
+        } else throw new IllegalArgumentException("CPF nulo informado.");
+        Aluno alunoBusca = mapaAlunos.get(cpfLimpo);
         if(alunoBusca != null) {
             return alunoBusca;
         } else {
@@ -48,7 +52,11 @@ public class Academia {
     }
 
     public Instrutor buscarInstrutor(String cpf) throws InstrutorNaoEncontradoException {
-        Instrutor instrutorBusca = mapaInstrutores.get(cpf);
+        String cpfLimpo;
+        if(cpf != null) {
+            cpfLimpo = cpf.replaceAll("\\D", "");
+        } else throw new IllegalArgumentException("CPF nulo informado.");
+        Instrutor instrutorBusca = mapaInstrutores.get(cpfLimpo);
         if(instrutorBusca != null) {
             return instrutorBusca;
         } else {
