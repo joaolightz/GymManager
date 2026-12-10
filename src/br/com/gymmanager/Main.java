@@ -136,7 +136,7 @@ public class Main {
                         Aluno aluno = new Aluno(nome, cpf);
                         academia.matricular(aluno, instancePlano);
                         System.out.println("Aluno " + nome + " registrado com sucesso.");
-                    } catch (AlunoJaExistenteException | CpfExistenteException | PlanoInvalidoException e) {
+                    } catch (AlunoJaExistenteException | CpfExistenteException | IllegalArgumentException | PlanoInvalidoException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
@@ -149,7 +149,7 @@ public class Main {
                         System.out.println("[Aluno Encontrado]: " + aluno.getNome() +
                                 " (Matrícula: " + aluno.getMatricula() + " | " + aluno.getPlano().getNome() +
                                 " - Data de Vencimento: " + aluno.getPlano().getDataVencimento().toString() + ") | CPF: " + aluno.getCpf());
-                    } catch (AlunoNaoEncontradoException e) {
+                    } catch (AlunoNaoEncontradoException | IllegalArgumentException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
@@ -334,7 +334,7 @@ public class Main {
                                     academia.cadastrarInstrutor(instrutor);
                                     System.out.println("Instrutor " + nome + " registrado no sistema.");
                                     cadastrado = true;
-                                } catch (CpfExistenteException | InstrutorJaExistenteException e) {
+                                } catch (CpfExistenteException | InstrutorJaExistenteException | IllegalArgumentException e) {
                                     System.out.println(e.getMessage());
                                 }
                                 break;
@@ -356,7 +356,7 @@ public class Main {
                         System.out.println("[Instrutor Encontrado]: " + instrutor.getNome() +
                                 " | CPF: " + instrutor.getCpf() +
                                 " | Especialidade: " + instrutor.getEspecialidade());
-                    } catch (InstrutorNaoEncontradoException e) {
+                    } catch (InstrutorNaoEncontradoException | IllegalArgumentException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
