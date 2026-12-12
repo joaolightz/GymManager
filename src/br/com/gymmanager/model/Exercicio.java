@@ -6,6 +6,7 @@ public class Exercicio {
     private String repeticoes;
 
     public Exercicio(String nome, String series, String repeticoes) {
+        if(nome.isBlank() || series.isBlank() || repeticoes.isBlank()) throw new IllegalArgumentException("Atributo de exercício nulo ou vazio informado.");
         this.nome = nome;
         this.series = series;
         this.repeticoes = repeticoes;

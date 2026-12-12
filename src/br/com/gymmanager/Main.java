@@ -513,59 +513,76 @@ public class Main {
                             int opcao = lerInt(scanner);
                             switch (opcao) {
                                 case 1: {
-                                    boolean montagem = true;
-                                    System.out.println("Digite o Objetivo do Treino: ");
-                                    String objetivo = scanner.nextLine();
+                                    boolean objetivoOk;
                                     do {
-                                        System.out.println("========== " + objetivo + " ==========");
-                                        System.out.println("1. Adicionar Exercicio");
-                                        System.out.println("2. Concluir Montagem");
-                                        System.out.println("0. Cancelar Montagem");
-                                        int opcaoMontagem = lerInt(scanner);
-                                        switch(opcaoMontagem) {
-                                            case 1: {
-                                                System.out.println("Digite o nome do Exercício: ");
-                                                String nomeExercicio = scanner.nextLine();
-                                                System.out.println("Digite a Quantidade de Séries: ");
-                                                String series = scanner.nextLine();
-                                                System.out.println("Digite a Quantidade de Repetições: ");
-                                                String repeticoes = scanner.nextLine();
-                                                Exercicio exercicio = new Exercicio(nomeExercicio, series, repeticoes);
-                                                exercicioLista.add(exercicio);
-                                                System.out.println("- Exercício adicionado com sucesso na ficha de treino do aluno.");
-                                                break;
-                                            }
-                                            case 2: {
-                                                if(exercicioLista.isEmpty()) {
-                                                    System.out.println("- Você conclui a montagem sem adicionar nenhum exercício, montagem cancelada.");
+                                        objetivoOk = true;
+                                        boolean montagem = true;
+                                        System.out.println("Digite o Objetivo do Treino: ");
+                                        String objetivo = scanner.nextLine();
+                                        if(objetivo.isBlank()) {
+                                            objetivoOk = false;
+                                            System.out.println("Objetivo nulo ou vazio informado.");
+                                            continue;
+                                        }
+                                        do {
+                                            System.out.println("========== " + objetivo + " ==========");
+                                            System.out.println("1. Adicionar Exercicio");
+                                            System.out.println("2. Concluir Montagem");
+                                            System.out.println("0. Cancelar Montagem");
+                                            int opcaoMontagem = lerInt(scanner);
+                                            switch (opcaoMontagem) {
+                                                case 1: {
+                                                    System.out.println("Digite o nome do Exercício: ");
+                                                    String nomeExercicio = scanner.nextLine();
+                                                    System.out.println("Digite a Quantidade de Séries: ");
+                                                    String series = scanner.nextLine();
+                                                    System.out.println("Digite a Quantidade de Repetições: ");
+                                                    String repeticoes = scanner.nextLine();
+                                                    try {
+                                                        Exercicio exercicio = new Exercicio(nomeExercicio, series, repeticoes);
+                                                        exercicioLista.add(exercicio);
+                                                        System.out.println("- Exercício adicionado com sucesso na ficha de treino do aluno.");
+                                                    } catch (IllegalArgumentException e) {
+                                                        System.out.println(e.getMessage());
+                                                    }
+                                                    break;
+                                                }
+                                                case 2: {
+                                                    if (exercicioLista.isEmpty()) {
+                                                        System.out.println("- Você conclui a montagem sem adicionar nenhum exercício, montagem cancelada.");
+                                                        montagem = false;
+                                                        continuar = false;
+                                                        break;
+                                                    }
+                                                    montagem = false;
+                                                    continuar = false;
+                                                    try {
+                                                        instrutor.montarTreino(aluno, objetivo, exercicioLista);
+                                                        System.out.println("Montagem de treino concluída, segue abaixo a nova ficha de treino do aluno: ");
+                                                    } catch (IllegalArgumentException e) {
+                                                        System.out.println(e.getMessage());
+                                                    }
+                                                    for (Exercicio e : exercicioLista) {
+                                                        System.out.println(e.toString());
+                                                    }
+                                                    break;
+                                                }
+                                                case 0: {
                                                     montagem = false;
                                                     continuar = false;
                                                     break;
                                                 }
-                                                montagem = false;
-                                                continuar = false;
-                                                instrutor.montarTreino(aluno, objetivo, exercicioLista);
-                                                System.out.println("Montagem de treino concluída, segue abaixo a nova ficha de treino do aluno: ");
-                                                for(Exercicio e : exercicioLista) {
-                                                    System.out.println(e.toString());
+                                                case ENTRADA_INVALIDA: {
+                                                    System.out.println("Erro: utilize apenas números.");
+                                                    break;
                                                 }
-                                                break;
+                                                default: {
+                                                    System.out.println("Erro: opção inválida.");
+                                                    break;
+                                                }
                                             }
-                                            case 0: {
-                                                montagem = false;
-                                                continuar = false;
-                                                break;
-                                            }
-                                            case ENTRADA_INVALIDA: {
-                                                System.out.println("Erro: utilize apenas números.");
-                                                break;
-                                            }
-                                            default: {
-                                                System.out.println("Erro: opção inválida.");
-                                                break;
-                                            }
-                                        }
-                                    } while(montagem);
+                                        } while (montagem);
+                                    } while(!objetivoOk);
                                     break;
                                 }
                                 case 9: {
