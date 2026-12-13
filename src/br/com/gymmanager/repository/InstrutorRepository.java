@@ -16,12 +16,12 @@ public class InstrutorRepository {
     public void salvar(Set<Instrutor> instrutores) throws IOException {
         if(!pasta.exists()) pasta.mkdirs();
 
-        try (FileWriter fw = new FileWriter(arquivo, false)) {
-            PrintWriter pw = new PrintWriter(fw);
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(arquivo, false))) {
             for(Instrutor i : instrutores) {
-                pw.print(i.getNome() + ";");
-                pw.print(i.getCpf() + ";");
-                pw.println(i.getEspecialidade());
+                bw.write(i.getNome() + ";");
+                bw.write(i.getCpf() + ";");
+                bw.write(i.getEspecialidade());
+                bw.newLine();
             }
         }
     }

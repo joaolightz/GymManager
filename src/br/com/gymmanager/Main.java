@@ -2,6 +2,7 @@ package br.com.gymmanager;
 
 import br.com.gymmanager.exceptions.*;
 import br.com.gymmanager.model.*;
+import br.com.gymmanager.repository.AcademiaRepository;
 
 import java.io.IOException;
 import java.util.ArrayList;
@@ -10,6 +11,7 @@ import java.util.Scanner;
 
 public class Main {
     static final int ENTRADA_INVALIDA = -5;
+    static final AcademiaRepository academiaRepository = new AcademiaRepository();
 
     public static void main(String[] args) {
         try {
@@ -21,11 +23,25 @@ public class Main {
 
     public static void iniciarPrograma() throws IOException {
         Scanner scanner = new Scanner(System.in);
-        System.out.println("========== GymManager ==========");
-        System.out.println("Digite o nome da academia: ");
-        String nome = scanner.nextLine();
-        Academia academia = new Academia(nome);
-        abrirMenu(academia, scanner);
+        Academia academiaC = academiaRepository.carregar();
+        if(academiaC == null) {
+            boolean continuar = false;
+            do {
+                System.out.println("========== GymManager ==========");
+                System.out.println("Digite o nome da academia: ");
+                String nome = scanner.nextLine();
+                if(nome != null && !nome.isBlank()) {
+                    Academia academia = new Academia(nome);
+                    academiaRepository.salvar(academia);
+                    abrirMenu(academia, scanner);
+                    continuar = true;
+                } else {
+                    System.out.println("Erro: nome vazio ou nulo informado");
+                }
+            } while(!continuar);
+        } else {
+            abrirMenu(academiaC, scanner);
+        }
     }
 
     public static void abrirMenu(Academia academia, Scanner scanner) {

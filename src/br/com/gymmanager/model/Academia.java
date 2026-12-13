@@ -1,6 +1,7 @@
 package br.com.gymmanager.model;
 
 import br.com.gymmanager.exceptions.*;
+import br.com.gymmanager.repository.AcademiaRepository;
 import br.com.gymmanager.repository.InstrutorRepository;
 
 import java.io.IOException;
