@@ -17,6 +17,17 @@ Sistema de gestão de academia em Java, executado pelo console. Projeto de prát
 - Nome em branco, CPF vazio ou com tamanho diferente de 11 dígitos são recusados.
 - A matrícula numerada é gerada somente quando o aluno é efetivamente matriculado.
 
+## Persistência
+
+Os dados são salvos em arquivos CSV na pasta `data/`:
+
+| Arquivo | Conteúdo | Quando é salvo |
+|---|---|---|
+| `academia.csv` | Nome da academia | No primeiro cadastro |
+| `instrutores.csv` | Nome, CPF e especialidade (separados por `;`) | Ao cadastrar ou remover um instrutor |
+
+Os caminhos são relativos: execute o programa a partir da raiz do projeto. O caractere `;` é removido dos dados dos instrutores.
+
 ## Conceitos praticados
 
 - Classes, encapsulamento e membros estáticos
@@ -25,6 +36,7 @@ Sistema de gestão de academia em Java, executado pelo console. Projeto de prát
 - Exceções personalizadas (pacote `exceptions`)
 - Collections: `List`, `Set`, `Map` e ordenação com `Comparator`
 - `equals` / `hashCode` baseados no CPF
+- Leitura e escrita de arquivos (`BufferedReader`, `FileWriter`, `BufferedWriter`)
 
 ## Estrutura
 
@@ -32,6 +44,7 @@ Sistema de gestão de academia em Java, executado pelo console. Projeto de prát
 src/br/com/gymmanager/
 ├── Main.java          # menus de console
 ├── model/             # Academia, Pessoa, Aluno, Instrutor, Plano (e filhos), Treino, Exercicio
+├── repository/        # leitura e escrita dos arquivos CSV
 ├── interfaces/        # Pagavel
 └── exceptions/        # exceções do domínio
 ```
@@ -51,7 +64,7 @@ javac -d out $(find src -name "*.java")
 java -cp out br.com.gymmanager.Main
 ```
 
-Ao iniciar, o programa pede o nome da academia e abre o menu principal.
+Na primeira execução, o programa pede o nome da academia; nas seguintes, carrega o nome salvo e abre o menu principal.
 
 ## Menu
 
@@ -80,13 +93,13 @@ Menu principal
 
 ## Limitações conhecidas
 
-- Os dados ficam apenas em memória: ao encerrar o programa, tudo é perdido.
+- Alunos, planos, treinos e check-ins ficam apenas em memória e são perdidos ao encerrar o programa.
 - Valores monetários usam `double`.
 - A ordenação por nome ignora maiúsculas e minúsculas, mas não trata acentos.
 
 ## Próximos passos
 
-- Persistência dos dados.
+- Persistência dos alunos, com planos e treinos.
 
 ## Autor
 
