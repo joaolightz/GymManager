@@ -1,7 +1,9 @@
 package br.com.gymmanager.model;
 
 import br.com.gymmanager.exceptions.*;
+import br.com.gymmanager.repository.InstrutorRepository;
 
+import java.io.IOException;
 import java.util.*;
 
 public class Academia {
@@ -11,12 +13,31 @@ public class Academia {
     private final Map<String, Instrutor> mapaInstrutores = new HashMap<>();
     private final Set<Instrutor> listaInstrutores = new LinkedHashSet<>();
     private final Set<Aluno> checkList = new LinkedHashSet<>();
+    private final InstrutorRepository instrutorRepository = new InstrutorRepository();
 
-    public Academia(String nome) {
+    public Academia(String nome) throws IOException {
         this.nome = nome;
+        carregarInstrutores(instrutorRepository.carregar());
     }
 
-    public void cadastrarInstrutor(Instrutor i) throws InstrutorJaExistenteException {
+    public void carregarInstrutores(List<Instrutor> lista) {
+        for(Instrutor i : lista) {
+            try {
+                if(mapaAlunos.containsKey(i.getCpf())) {
+                    throw new CpfExistenteException();
+                }
+                if(listaInstrutores.contains(i)) {
+                    throw new InstrutorJaExistenteException();
+                }
+                listaInstrutores.add(i);
+                mapaInstrutores.put(i.getCpf(), i);
+            } catch (InstrutorJaExistenteException | CpfExistenteException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
+    public void cadastrarInstrutor(Instrutor i) throws InstrutorJaExistenteException, IOException {
         if(mapaAlunos.containsKey(i.getCpf())) {
             throw new CpfExistenteException();
         }
@@ -25,10 +46,7 @@ public class Academia {
         }
         listaInstrutores.add(i);
         mapaInstrutores.put(i.getCpf(), i);
-    }
-
-    public String getNome() {
-        return nome;
+        instrutorRepository.salvar(listaInstrutores);
     }
 
     public void matricular(Aluno a, Plano p) throws AlunoJaExistenteException {
@@ -44,6 +62,13 @@ public class Academia {
         } else {
             if(mapaAlunos.containsKey(a.getCpf())) throw new AlunoJaExistenteException();
         }
+    }
+
+    public String getNome() {
+        return nome;
+    }
+    public int getMatriculados() {
+        return listaAlunos.size();
     }
 
     public boolean cpfLivre(String cpf) {
@@ -62,7 +87,6 @@ public class Academia {
             throw new AlunoNaoEncontradoException();
         }
     }
-
     public Instrutor buscarInstrutor(String cpf) throws InstrutorNaoEncontradoException {
         String cpfLimpo;
         if(cpf != null) {
@@ -76,28 +100,21 @@ public class Academia {
         }
     }
 
-    public int getMatriculados() {
-        return listaAlunos.size();
-    }
-
     public List<Aluno> alunosPorNome() {
         List<Aluno> copia = new ArrayList<>(listaAlunos);
         copia.sort(Comparator.comparing(Aluno::getNome, String.CASE_INSENSITIVE_ORDER));
         return copia;
     }
-
     public List<Aluno> alunosPorMensalidade() {
         List<Aluno> copia = new ArrayList<>(listaAlunos);
         copia.sort(Comparator.comparingDouble(Aluno::calcularMensalidade));
         return copia;
     }
-
     public List<Aluno> alunosPorPlano() {
         List<Aluno> copia = new ArrayList<>(listaAlunos);
         copia.sort(Comparator.comparing(a -> a.getPlano().getNome()));
         return copia;
     }
-
     public List<Aluno> alunosPorMatricula() {
         List<Aluno> copia = new ArrayList<>(listaAlunos);
         copia.sort(Comparator.comparing(Aluno::getMatricula));
@@ -108,7 +125,6 @@ public class Academia {
         if(checkList.contains(aluno)) throw new CheckInJaRealizadoException();
         checkList.add(aluno);
     }
-
     public void checkOut(Aluno aluno) throws AlunoNaoPresenteException {
         if(!checkList.contains(aluno)) throw new AlunoNaoPresenteException();
         checkList.remove(aluno);
@@ -130,17 +146,16 @@ public class Academia {
         mapaAlunos.remove(aluno.getCpf());
         checkList.remove(aluno);
     }
-
-    public void removerCheckin(Aluno aluno) {
-        checkList.remove(aluno);
-    }
-
-    public void removerInstrutor(Instrutor instrutor) throws InstrutorNaoEncontradoException {
+    public void removerInstrutor(Instrutor instrutor) throws InstrutorNaoEncontradoException, IOException {
         if(!listaInstrutores.contains(instrutor)) {
             throw new InstrutorNaoEncontradoException();
         }
         listaInstrutores.remove(instrutor);
         mapaInstrutores.remove(instrutor.getCpf());
+        instrutorRepository.salvar(listaInstrutores);
+    }
+    public void removerCheckin(Aluno aluno) {
+        checkList.remove(aluno);
     }
 
     public String listarInadimplentes() throws SemInadimplentesException {
@@ -158,7 +173,6 @@ public class Academia {
         sb.append("\nTotal de Inadimplentes: ").append(inadimplentes.size());
         return sb.toString();
     }
-
     public String removerInadimplentes() throws SemInadimplentesException {
         boolean achou = false;
         for(Aluno a : listaAlunos) {

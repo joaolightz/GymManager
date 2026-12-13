@@ -3,6 +3,7 @@ package br.com.gymmanager;
 import br.com.gymmanager.exceptions.*;
 import br.com.gymmanager.model.*;
 
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -11,10 +12,14 @@ public class Main {
     static final int ENTRADA_INVALIDA = -5;
 
     public static void main(String[] args) {
-        iniciarPrograma();
+        try {
+            iniciarPrograma();
+        } catch (IOException e) {
+            System.out.println(e.getMessage());
+        }
     }
 
-    public static void iniciarPrograma() {
+    public static void iniciarPrograma() throws IOException {
         Scanner scanner = new Scanner(System.in);
         System.out.println("========== GymManager ==========");
         System.out.println("Digite o nome da academia: ");
@@ -420,6 +425,8 @@ public class Main {
                                     cadastrado = true;
                                 } catch (CpfExistenteException | InstrutorJaExistenteException | IllegalArgumentException e) {
                                     System.out.println(e.getMessage());
+                                } catch (IOException e) {
+                                    System.out.println("Instrutor cadastrado, porém não foi possível salvar a alteração. Os dados serão perdidos ao reiniciar o programa.");
                                 }
                                 break;
                             }
@@ -491,6 +498,8 @@ public class Main {
                         } while(!continuar);
                     } catch (InstrutorNaoEncontradoException e) {
                         System.out.println(e.getMessage());
+                    } catch (IOException e) {
+                        System.out.println("Instrutor removido, porém não foi possível salvá-lo. As mudanças serão perdidas ao reiniciar o programa.");
                     }
                     break;
                 }

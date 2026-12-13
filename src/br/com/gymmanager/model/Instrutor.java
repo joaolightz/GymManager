@@ -6,9 +6,9 @@ public class Instrutor extends Pessoa {
     private String especialidade;
 
     public Instrutor(String nome, String cpf, String especialidade) {
-        super(nome, cpf);
-        if(especialidade.isBlank()) throw new IllegalArgumentException("Especialidade nula ou vazia informada.");
-        this.especialidade = especialidade;
+        super(nome.replace(";", ""), cpf.replace(";", ""));
+        this.especialidade = especialidade.replace(";", "");
+        if(this.especialidade.isBlank()) throw new IllegalArgumentException("Especialidade nula ou vazia informada.");
     }
 
     public Treino montarTreino(Aluno a, String obj, List<Exercicio>listaExercicios) {
