@@ -8,14 +8,14 @@ public class Pessoa {
 
     public Pessoa(String nome, String cpf) {
         if(cpf == null) throw new IllegalArgumentException("CPF nulo informado.");
-        String cpfLimpo = cpf.replaceAll("\\D", "");
-        if(nome == null || cpfLimpo.isEmpty() || nome.isBlank()) {
+        String cpfLimpo = cpf.replaceAll("\\D", "").replace(";", "");
+        if(nome == null || cpfLimpo.isEmpty() || nome.replace(";", "").isBlank()) {
             throw new IllegalArgumentException("Nome/CPF nulo ou vazio informado");
         }
         if(cpfLimpo.length() != 11) {
             throw new IllegalArgumentException("CPF inválido informado.");
         }
-        this.nome = nome.trim();
+        this.nome = nome.replace(";", "").trim();
         this.cpf = cpfLimpo;
     }
 

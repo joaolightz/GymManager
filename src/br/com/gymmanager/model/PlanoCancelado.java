@@ -17,6 +17,6 @@ public class PlanoCancelado extends Plano {
 
     @Override
     public void renovarAssinatura() {
-        this.setDuracao(0);
+        this.intoDuracao(0);
     }
 }

@@ -10,13 +10,22 @@ public class AcademiaRepository {
 
     public void salvar(Academia a) throws IOException {
         if(!pasta.exists()) pasta.mkdirs();
-        try (BufferedWriter bw = new BufferedWriter(new FileWriter(arquivo, false))) {
+
+        File temp = new File("data/academia.csv.temp");
+        try (BufferedWriter bw = new BufferedWriter(new FileWriter(temp, false))) {
             bw.write(a.getNome());
+        }
+
+        if(arquivo.exists() && !arquivo.delete()) {
+            throw new IOException("Não foi possível apagar o arquivo original.");
+        }
+        if(!temp.renameTo(arquivo)) {
+            throw new IOException("Não foi possível renomear o arquivo temporário.");
         }
     }
     public Academia carregar() throws IOException {
-        if(!pasta.exists()) pasta.mkdirs();
-        if(!arquivo.exists()) arquivo.createNewFile();
+        if (!pasta.exists()) pasta.mkdirs();
+        if (!arquivo.exists()) arquivo.createNewFile();
 
         try (BufferedReader br = new BufferedReader(new FileReader(arquivo))) {
             String nome = br.readLine();

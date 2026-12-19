@@ -5,6 +5,7 @@ import br.com.gymmanager.model.*;
 import br.com.gymmanager.repository.AcademiaRepository;
 
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
@@ -73,6 +74,16 @@ public class Main {
                 }
                 case 0: {
                     scanner.close();
+                    try {
+                        academia.salvarAlunos();
+                    } catch (IOException e) {
+                        System.out.println(e.getMessage());
+                    }
+                    try {
+                        academia.salvarInstrutores();
+                    } catch (IOException e) {
+                        System.out.println(e.getMessage());
+                    }
                     break;
                 }
                 case ENTRADA_INVALIDA: {
@@ -190,9 +201,8 @@ public class Main {
                     if(cpfExiste) break;
                     try {
                         academia.matricular(aluno, instancePlano);
-                        aluno.efetuarMatricula();
                         System.out.println("Aluno " + nome + " registrado com sucesso.");
-                    } catch (AlunoJaExistenteException | PlanoInvalidoException e) {
+                    } catch (AlunoJaExistenteException | PlanoInvalidoException | IOException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
@@ -203,8 +213,8 @@ public class Main {
                     try {
                         Aluno aluno = academia.buscarAluno(cpf);
                         System.out.println("[Aluno Encontrado]: " + aluno.getNome() +
-                                " (Matrícula: " + aluno.getMatricula() + " | " + aluno.getPlano().getNome() +
-                                " - Data de Vencimento: " + aluno.getPlano().getDataVencimento().toString() + ") | CPF: " + aluno.getCpf());
+                                " | " + aluno.getPlano().getNome() +
+                                " - Data de Vencimento: " + aluno.getPlano().getVencimentoData().toString() + ") | CPF: " + aluno.getCpf());
                     } catch (AlunoNaoEncontradoException | IllegalArgumentException e) {
                         System.out.println(e.getMessage());
                     }
@@ -217,9 +227,8 @@ public class Main {
                     }
                     System.out.println("Escolha a ordem da lista:");
                     System.out.println("1. Alfabética");
-                    System.out.println("2. Matrícula numerada");
-                    System.out.println("3. Valor de Mensalidade");
-                    System.out.println("4. Planos");
+                    System.out.println("2. Valor de Mensalidade");
+                    System.out.println("3. Planos");
                     System.out.println("0. Voltar");
                     int ordem = lerInt(scanner);
                     switch (ordem) {
@@ -236,21 +245,13 @@ public class Main {
                         }
                         case 2: {
                             StringBuilder sb = new StringBuilder();
-                            for(Aluno x : academia.alunosPorMatricula()) {
-                                sb.append(x.toString());
-                            }
-                            System.out.println(sb.toString().trim());
-                            break;
-                        }
-                        case 3: {
-                            StringBuilder sb = new StringBuilder();
                             for(Aluno x : academia.alunosPorMensalidade()) {
                                 sb.append(x.toString());
                             }
                             System.out.println(sb.toString().trim());
                             break;
                         }
-                        case 4: {
+                        case 3: {
                             StringBuilder sb = new StringBuilder();
                             for(Aluno x : academia.alunosPorPlano()) {
                                 sb.append(x.toString());
@@ -278,7 +279,7 @@ public class Main {
                         Aluno aluno = academia.buscarAluno(cpf);
                         do {
                             System.out.println("Aluno: " + aluno.getNome() + " | Modalidade: " + aluno.getPlano().getNome() +
-                                    " | Data de Vencimento: " + aluno.getPlano().getDataVencimento().toString());
+                                    " | Data de Vencimento: " + aluno.getPlano().getVencimentoData().toString());
                             System.out.println("Confirme a renovação da mensalidade do aluno, os dias restantes do plano serão somados à renovação.");
                             System.out.println("1. Renovar");
                             System.out.println("0. Cancelar");
@@ -297,14 +298,17 @@ public class Main {
                                             switch(novoPlano) {
                                                 case 1: {
                                                     aluno.setPlano(new PlanoMensal());
+                                                    academia.salvarAlunos();
                                                     break;
                                                 }
                                                 case 2: {
                                                     aluno.setPlano(new PlanoTrimestral());
+                                                    academia.salvarAlunos();
                                                     break;
                                                 }
                                                 case 3: {
                                                     aluno.setPlano(new PlanoAnual());
+                                                    academia.salvarAlunos();
                                                     break;
                                                 }
                                                 case 0: {
@@ -325,10 +329,11 @@ public class Main {
                                         } while(novoPlano < 0);
                                     } else {
                                         aluno.getPlano().renovarAssinatura();
+                                        academia.salvarAlunos();
                                     }
                                     if(novoPlano != 0) {
                                         System.out.println(aluno.getPlano().getNome() + " de " + aluno.getNome() + " renovado com sucesso. " +
-                                                "(Nova Data de Vencimento: " + aluno.getPlano().getDataVencimento().toString() + ").");
+                                                "(Nova Data de Vencimento: " + aluno.getPlano().getVencimentoData().toString() + ").");
                                         prosseguir = true;
                                     }
                                     break;
@@ -347,7 +352,7 @@ public class Main {
                                 }
                             }
                         } while(!prosseguir);
-                    } catch (AlunoNaoEncontradoException e) {
+                    } catch (AlunoNaoEncontradoException | IOException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
@@ -372,6 +377,7 @@ public class Main {
                                 case 1: {
                                     academia.removerCheckin(aluno);
                                     aluno.setPlano(new PlanoCancelado());
+                                    academia.salvarAlunos();
                                     System.out.println("Plano de " + aluno.getNome() + " cancelado.");
                                     prosseguir = true;
                                     break;
@@ -390,7 +396,7 @@ public class Main {
                                 }
                             }
                         } while(!prosseguir);
-                    } catch (AlunoNaoEncontradoException e) {
+                    } catch (AlunoNaoEncontradoException | IOException e) {
                         System.out.println(e.getMessage());
                     }
                     break;
@@ -720,7 +726,7 @@ public class Main {
                 case 2: {
                     try {
                         System.out.println(academia.removerInadimplentes());
-                    } catch (SemInadimplentesException e) {
+                    } catch (SemInadimplentesException | IOException e) {
                         System.out.println(e.getMessage());
                     }
                     break;

@@ -12,6 +12,6 @@ public class PlanoAnual extends Plano {
 
     @Override
     public void renovarAssinatura() {
-        this.setDuracao(365);
+        this.intoDuracao(365);
     }
 }

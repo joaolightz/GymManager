@@ -12,6 +12,6 @@ public class PlanoTrimestral extends Plano {
 
     @Override
     public void renovarAssinatura() {
-        this.setDuracao(90);
+        this.intoDuracao(90);
     }
 }

@@ -1,10 +1,9 @@
 package br.com.gymmanager.model;
 
 import br.com.gymmanager.exceptions.*;
+import java.time.LocalDate;
 
 public class Aluno extends Pessoa {
-    private static int proximaMatricula = 1;
-    private int matricula;
     private Plano plano;
     private Treino treino;
 
@@ -29,16 +28,8 @@ public class Aluno extends Pessoa {
         } else throw new PlanoInvalidoException();
     }
 
-    public void efetuarMatricula() {
-        this.matricula = proximaMatricula++;
-    }
-
     public void fazerCheckout(Academia p) throws AlunoNaoPresenteException {
         p.checkOut(this);
-    }
-
-    public int getMatricula() {
-        return matricula;
     }
 
     public void setTreino(Treino t) {
@@ -55,10 +46,10 @@ public class Aluno extends Pessoa {
 
     @Override
     public String toString() {
-        String message = "| Aluno: " + getNome() + " (" + getMatricula() + ") ";
+        String message = "| Aluno: " + getNome();
         if(this.plano != null) {
-            message += "| Plano: " + plano.getNome() + " (Vencimento: " +
-                    plano.getDataVencimento().toString() + ") | Mensalidade: " + String.format("%.2f", calcularMensalidade());
+            message += " | Plano: " + plano.getNome() + " (Vencimento: " +
+                    plano.getVencimentoData().toString() + ") | Mensalidade: " + String.format("%.2f", calcularMensalidade());
         }
         message += " |\n";
         if(this.treino != null) {

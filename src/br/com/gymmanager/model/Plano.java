@@ -5,7 +5,7 @@ import br.com.gymmanager.interfaces.Pagavel;
 import java.time.LocalDate;
 
 public abstract class Plano implements Pagavel {
-    private String nome;
+    private final String nome;
     private LocalDate vencimentoData;
     protected double valorBase = 149.90;
 
@@ -19,7 +19,11 @@ public abstract class Plano implements Pagavel {
         return nome;
     }
 
-    public LocalDate getDataVencimento() {
+    public void setVencimentoData(LocalDate vencimentoData) {
+        this.vencimentoData = vencimentoData;
+    }
+
+    public LocalDate getVencimentoData() {
         return vencimentoData;
     }
 
@@ -28,13 +32,20 @@ public abstract class Plano implements Pagavel {
         return !vencimentoData.isBefore(hoje());
     }
 
-    protected void setDuracao(int duracao) {
-        if(!estaEmDia()) vencimentoData = hoje().plusDays(duracao);
-        else vencimentoData = vencimentoData.plusDays(duracao);
+    protected void intoDuracao(int duracao) {
+        if(!estaEmDia()) {
+            vencimentoData = hoje().plusDays(duracao);
+        }
+        else {
+            vencimentoData = vencimentoData.plusDays(duracao);
+        }
     }
-
     private LocalDate hoje() {
         return LocalDate.now();
     }
 
+    @Override
+    public String toString() {
+        return getNome() + ";" + getVencimentoData();
+    }
 }

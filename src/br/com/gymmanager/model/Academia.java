@@ -2,9 +2,11 @@ package br.com.gymmanager.model;
 
 import br.com.gymmanager.exceptions.*;
 import br.com.gymmanager.repository.AcademiaRepository;
+import br.com.gymmanager.repository.AlunoRepository;
 import br.com.gymmanager.repository.InstrutorRepository;
 
 import java.io.IOException;
+import java.time.format.DateTimeParseException;
 import java.util.*;
 
 public class Academia {
@@ -15,10 +17,20 @@ public class Academia {
     private final Set<Instrutor> listaInstrutores = new LinkedHashSet<>();
     private final Set<Aluno> checkList = new LinkedHashSet<>();
     private final InstrutorRepository instrutorRepository = new InstrutorRepository();
+    private final AlunoRepository alunoRepository = new AlunoRepository();
 
     public Academia(String nome) throws IOException {
         this.nome = nome;
-        carregarInstrutores(instrutorRepository.carregar());
+        try {
+            carregarAlunos(alunoRepository.carregar());
+        } catch (IllegalArgumentException | DateTimeParseException e) {
+            System.out.println(e.getMessage());
+        }
+        try {
+            carregarInstrutores(instrutorRepository.carregar());
+        } catch (IllegalArgumentException | DateTimeParseException e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     public void carregarInstrutores(List<Instrutor> lista) {
@@ -38,6 +50,31 @@ public class Academia {
         }
     }
 
+    public void salvarInstrutores() throws IOException {
+        instrutorRepository.salvar(listaInstrutores);
+    }
+
+    public void salvarAlunos() throws IOException {
+        alunoRepository.salvar(listaAlunos);
+    }
+
+    public void carregarAlunos(List<Aluno> lista) {
+        for(Aluno a : lista) {
+            try {
+                if(mapaInstrutores.containsKey(a.getCpf())) {
+                    throw new CpfExistenteException();
+                }
+                if(listaAlunos.contains(a)) {
+                    throw new AlunoJaExistenteException();
+                }
+                listaAlunos.add(a);
+                mapaAlunos.put(a.getCpf(), a);
+            } catch (AlunoJaExistenteException | CpfExistenteException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+    }
+
     public void cadastrarInstrutor(Instrutor i) throws InstrutorJaExistenteException, IOException {
         if(mapaAlunos.containsKey(i.getCpf())) {
             throw new CpfExistenteException();
@@ -50,7 +87,7 @@ public class Academia {
         instrutorRepository.salvar(listaInstrutores);
     }
 
-    public void matricular(Aluno a, Plano p) throws AlunoJaExistenteException {
+    public void matricular(Aluno a, Plano p) throws AlunoJaExistenteException, IOException {
         if(mapaInstrutores.containsKey(a.getCpf())) {
             throw new CpfExistenteException();
         }
@@ -60,6 +97,7 @@ public class Academia {
 
             mapaAlunos.put(a.getCpf(), a);
             a.setPlano(p);
+            alunoRepository.salvar(listaAlunos);
         } else {
             if(mapaAlunos.containsKey(a.getCpf())) throw new AlunoJaExistenteException();
         }
@@ -116,11 +154,6 @@ public class Academia {
         copia.sort(Comparator.comparing(a -> a.getPlano().getNome()));
         return copia;
     }
-    public List<Aluno> alunosPorMatricula() {
-        List<Aluno> copia = new ArrayList<>(listaAlunos);
-        copia.sort(Comparator.comparing(Aluno::getMatricula));
-        return copia;
-    }
 
     public void checkIn(Aluno aluno) throws CheckInJaRealizadoException {
         if(checkList.contains(aluno)) throw new CheckInJaRealizadoException();
@@ -143,10 +176,6 @@ public class Academia {
         return sb.toString();
     }
 
-    private void removerAluno(Aluno aluno) {
-        mapaAlunos.remove(aluno.getCpf());
-        checkList.remove(aluno);
-    }
     public void removerInstrutor(Instrutor instrutor) throws InstrutorNaoEncontradoException, IOException {
         if(!listaInstrutores.contains(instrutor)) {
             throw new InstrutorNaoEncontradoException();
@@ -174,7 +203,7 @@ public class Academia {
         sb.append("\nTotal de Inadimplentes: ").append(inadimplentes.size());
         return sb.toString();
     }
-    public String removerInadimplentes() throws SemInadimplentesException {
+    public String removerInadimplentes() throws SemInadimplentesException, IOException {
         boolean achou = false;
         for(Aluno a : listaAlunos) {
             if(a.getPlano().estaEmDia() || a.getPlano() instanceof PlanoCancelado) continue;
@@ -183,15 +212,17 @@ public class Academia {
         }
         if(!achou) throw new SemInadimplentesException();
         StringBuilder sb = new StringBuilder();
-        Iterator<Aluno> iterator = listaAlunos.iterator();
-        while(iterator.hasNext()) {
-            Aluno a = iterator.next();
+        Iterator<Aluno> it = listaAlunos.iterator();
+        while(it.hasNext()) {
+            Aluno a = it.next();
             if(!a.getPlano().estaEmDia() && !(a.getPlano() instanceof PlanoCancelado)) {
                 sb.append("\n").append("Inadimplente: ").append(a.getNome()).append(" (").append(a.getPlano().getNome()).append(") removido.");
-                iterator.remove();
-                this.removerAluno(a);
+                it.remove();
+                mapaAlunos.remove(a.getCpf());
+                checkList.remove(a);
             }
         }
+        alunoRepository.salvar(listaAlunos);
         return sb.toString();
     }
 
@@ -199,9 +230,9 @@ public class Academia {
         StringBuilder sb = new StringBuilder();
         sb.append("Lista de Alunos: \n");
         for(Aluno a : ordenacao) {
-            sb.append("| Aluno: ").append(a.getNome()).append(" (").append(a.getMatricula()).append(") ");
+            sb.append("| Aluno: ").append(a.getNome());
             sb.append("| Mensalidade: ").append(String.format("%.2f", a.calcularMensalidade())).append(" | Plano: ").append(a.getPlano().getNome())
-                    .append(" (Data de Vencimento: ").append(a.getPlano().getDataVencimento().toString()).append(")");
+                    .append(" (Data de Vencimento: ").append(a.getPlano().getVencimentoData().toString()).append(")");
             sb.append(" |\n");
         }
         sb.append("\nLista de Instrutores: \n");
