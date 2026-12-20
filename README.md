@@ -4,7 +4,7 @@ Sistema de gestão de academia em Java, executado pelo console. Projeto de prát
 
 ## Funcionalidades
 
-- **Alunos:** cadastro e matrícula (nome, CPF e plano), busca por CPF, listagem ordenada (por nome, matrícula, mensalidade ou plano), renovação e cancelamento de plano.
+- **Alunos:** cadastro e matrícula (nome, CPF e plano), busca por CPF, listagem ordenada (por nome, mensalidade ou plano), renovação e cancelamento de plano.
 - **Planos:** Mensal, Trimestral e Anual, com duração em dias e valor de mensalidade.
 - **Instrutores:** cadastro, busca por CPF, remoção e montagem de treino para um aluno (objetivo e lista de exercícios com séries e repetições).
 - **Check-in / Check-out:** entrada e saída de alunos, com listagem dos presentes. O check-in exige plano em dia e não permite entrada duplicada.
@@ -15,7 +15,6 @@ Sistema de gestão de academia em Java, executado pelo console. Projeto de prát
 - O CPF pode ser digitado com ou sem pontuação e é guardado só com os 11 dígitos (os dígitos verificadores não são validados).
 - O CPF é único na academia: não pode haver dois alunos, dois instrutores, nem um aluno e um instrutor com o mesmo CPF.
 - Nome em branco, CPF vazio ou com tamanho diferente de 11 dígitos são recusados.
-- A matrícula numerada é gerada somente quando o aluno é efetivamente matriculado.
 
 ## Persistência
 
@@ -24,9 +23,24 @@ Os dados são salvos em arquivos CSV na pasta `data/`:
 | Arquivo | Conteúdo | Quando é salvo |
 |---|---|---|
 | `academia.csv` | Nome da academia | No primeiro cadastro |
-| `instrutores.csv` | Nome, CPF e especialidade (separados por `;`) | Ao cadastrar ou remover um instrutor |
+| `instrutores.csv` | Nome, CPF e especialidade (separados por `;`) | Ao cadastrar ou remover um instrutor, e ao sair |
+| `alunos.csv` | Nome, CPF, plano, data de vencimento e se o aluno tem treino (`true`/`false`), separados por `;` | Ao matricular, renovar, trocar plano, cancelar, remover inadimplentes, e ao sair |
+| `treino/<CPF>.csv` | Treino do aluno (um arquivo por aluno, nomeado pelo CPF) | Junto com o `alunos.csv`, para cada aluno que tem treino |
+| `alunos_ignorados.csv`, `instrutores_ignorados.csv` | Linhas inválidas encontradas ao carregar | Ao carregar, se houver linhas inválidas |
 
-Os caminhos são relativos: execute o programa a partir da raiz do projeto. O caractere `;` é removido dos dados dos instrutores.
+Os caminhos são relativos: execute o programa a partir da raiz do projeto. O caractere `;` é removido de nomes e especialidades. Linhas inválidas são avisadas no console e ignoradas, sem impedir a carga das demais, e ficam guardadas nos arquivos `*_ignorados.csv`. A gravação passa por um arquivo temporário, para não corromper os dados se algo falhar no meio.
+
+### Formato do treino
+
+Cada arquivo em `data/treino/` tem um cabeçalho com o objetivo e a quantidade de exercícios, seguido de uma linha por exercício (nome, séries e repetições):
+
+```
+Hipertrofia;2;
+Supino reto;4;10;
+Agachamento;4;12;
+```
+
+O `;` é removido do objetivo e dos dados dos exercícios. Ao carregar, o treino é validado: arquivo vazio, cabeçalho inválido, quantidade negativa, exercício com dados incompletos e quantidade de exercícios diferente da informada no cabeçalho tornam o treino inválido. Nesse caso, o aluno é avisado no console e a linha dele vai para `alunos_ignorados.csv`, sem impedir a carga dos demais.
 
 ## Conceitos praticados
 
@@ -73,7 +87,7 @@ Menu principal
 ├── 1. Alunos
 │   ├── 1. Cadastrar e matricular
 │   ├── 2. Buscar por CPF
-│   ├── 3. Listar (nome / matrícula / mensalidade / plano)
+│   ├── 3. Listar (nome / mensalidade / plano)
 │   ├── 4. Renovar plano
 │   └── 5. Cancelar plano
 ├── 2. Instrutores
@@ -90,16 +104,6 @@ Menu principal
 │   └── 2. Remover inadimplentes
 └── 0. Sair
 ```
-
-## Limitações conhecidas
-
-- Alunos, planos, treinos e check-ins ficam apenas em memória e são perdidos ao encerrar o programa.
-- Valores monetários usam `double`.
-- A ordenação por nome ignora maiúsculas e minúsculas, mas não trata acentos.
-
-## Próximos passos
-
-- Persistência dos alunos, com planos e treinos.
 
 ## Autor
 
