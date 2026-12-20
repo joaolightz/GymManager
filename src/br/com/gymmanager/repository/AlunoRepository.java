@@ -22,7 +22,15 @@ public class AlunoRepository {
                 bw.write(a.getNome() + ";");
                 bw.write(a.getCpf() + ";");
                 bw.write(a.getPlano().toString() + ";");
+                if(a.getTreino() != null) {
+                    bw.write("true" + ";");
+                } else {
+                    bw.write("false" + ";");
+                }
                 bw.newLine();
+                if(a.getTreino() != null) {
+                    new TreinoRepository(a).salvar();
+                }
             }
         }
 
@@ -48,7 +56,7 @@ public class AlunoRepository {
 
                 try {
                     String[] atributo = linha.split(";");
-                    if(atributo.length > 3) {
+                    if(atributo.length > 4) {
                         if(atributo[0].isBlank() || atributo[1].isBlank()) throw new IllegalArgumentException("nome ou CPF inválidos informados!");
                         Aluno aluno = new Aluno(atributo[0], atributo[1]);
                         Plano plano = switch (atributo[2]) {
@@ -60,11 +68,14 @@ public class AlunoRepository {
                         };
                         aluno.setPlano(plano);
                         aluno.getPlano().setVencimentoData(LocalDate.parse(atributo[3]));
+                        if(atributo[4].equals("true")) {
+                            aluno.setTreino(new TreinoRepository(aluno).carregar());
+                        }
                         lista.add(aluno);
                     } else {
                         throw new IllegalArgumentException("atributos inválidos informados.");
                     }
-                } catch (IllegalArgumentException | DateTimeParseException e) {
+                } catch (IllegalArgumentException | DateTimeParseException | IOException e) {
                     System.out.println("Linha " + numero + " ignorada: " + e.getMessage());
                     ignoradas.add(linha);
                 }

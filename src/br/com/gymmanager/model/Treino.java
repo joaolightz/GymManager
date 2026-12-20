@@ -6,7 +6,7 @@ public class Treino {
     private final String objetivo;
     private List<Exercicio> exercicios;
     public Treino(String obj) {
-        this.objetivo = obj;
+        this.objetivo = obj.replace(";", "");
     }
 
     public void setExercicios(List<Exercicio> exercicios) {
@@ -17,7 +17,15 @@ public class Treino {
         return objetivo;
     }
 
-    public String getExercicios() {
+    public int exerciciosSize() {
+        return exercicios.size();
+    }
+
+    public List<Exercicio> getExercicios() {
+        return exercicios;
+    }
+
+    public String getExerciciosLista() {
         StringBuilder sb = new StringBuilder();
         for(Exercicio ex : exercicios) {
            sb.append(ex.toString()).append("\n");

@@ -36,6 +36,10 @@ public class Aluno extends Pessoa {
         treino = t;
     }
 
+    public Treino getTreino() {
+        return treino;
+    }
+
     public void setPlano(Plano plano) {
         this.plano = plano;
     }
@@ -54,7 +58,7 @@ public class Aluno extends Pessoa {
         message += " |\n";
         if(this.treino != null) {
             message += "Treino: " + treino.getObjetivo() + "\n";
-            message += treino.getExercicios();
+            message += treino.getExerciciosLista();
         }
         return message;
     }

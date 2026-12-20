@@ -4,6 +4,7 @@ import br.com.gymmanager.exceptions.*;
 import br.com.gymmanager.repository.AcademiaRepository;
 import br.com.gymmanager.repository.AlunoRepository;
 import br.com.gymmanager.repository.InstrutorRepository;
+import br.com.gymmanager.repository.TreinoRepository;
 
 import java.io.IOException;
 import java.time.format.DateTimeParseException;
